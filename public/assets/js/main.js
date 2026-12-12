@@ -1,5 +1,5 @@
 
-const BUILD_VERSION = '20260930-fix1';
+const BUILD_VERSION = '20260930-fix4';
 const CLIENT_MEDIA = [
   'assets/img/client-photos/01-home-hero.jpg?v=' + BUILD_VERSION,
   'assets/img/client-photos/02-home-wildlife.jpg?v=' + BUILD_VERSION,
@@ -81,14 +81,27 @@ setTimeout(() => {
 const menuBtn = document.querySelector('.menu-btn');
 const nav = document.querySelector('.main-nav');
 const header = document.querySelector('.site-header');
+const immersivePage = document.body.classList.contains('immersive-page');
 let lastScrollY = window.scrollY;
 let revealTimer;
 function showHeader(){ if(!header)return; header.classList.remove('nav-hidden');header.classList.add('nav-visible'); }
-function hideHeader(){ if(!header||window.scrollY<70||nav?.classList.contains('open'))return; header.classList.add('nav-hidden');header.classList.remove('nav-visible'); }
-function scheduleHide(){ clearTimeout(revealTimer); if(window.scrollY>70) revealTimer=setTimeout(hideHeader,1100); }
+function hideHeader(){ if(!header||nav?.classList.contains('open'))return; header.classList.add('nav-hidden');header.classList.remove('nav-visible'); }
+function scheduleHide(delay=900){ clearTimeout(revealTimer); revealTimer=setTimeout(()=>{ if(immersivePage && window.innerWidth>860) hideHeader(); else if(window.scrollY>70) hideHeader(); },delay); }
 if(menuBtn&&nav){menuBtn.addEventListener('click',()=>{showHeader();clearTimeout(revealTimer);nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',nav.classList.contains('open'));});document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));}
-window.addEventListener('scroll',()=>{if(!header)return;const y=window.scrollY;header.classList.toggle('scrolled',y>24);if(y<70){showHeader();clearTimeout(revealTimer)}else if(y<lastScrollY-8){showHeader();scheduleHide()}else if(y>lastScrollY+8){hideHeader()}lastScrollY=y},{passive:true});
-document.addEventListener('mousemove',e=>{if(header&&e.clientY<=90){showHeader();scheduleHide();}});showHeader();
+if(immersivePage && window.innerWidth>860){
+  hideHeader();
+  document.addEventListener('mousemove',e=>{
+    if(e.clientY<=28){showHeader();clearTimeout(revealTimer);}
+    else if(e.clientY>118 && !nav?.classList.contains('open')){scheduleHide(450);}
+  });
+  header?.addEventListener('mouseenter',()=>{showHeader();clearTimeout(revealTimer);});
+  header?.addEventListener('mouseleave',()=>scheduleHide(350));
+  window.addEventListener('scroll',()=>{ if(!nav?.classList.contains('open')) hideHeader(); },{passive:true});
+}else{
+  showHeader();
+  window.addEventListener('scroll',()=>{if(!header)return;const y=window.scrollY;header.classList.toggle('scrolled',y>24);if(y<70){showHeader();clearTimeout(revealTimer)}else if(y<lastScrollY-8){showHeader();scheduleHide()}else if(y>lastScrollY+8){hideHeader()}lastScrollY=y},{passive:true});
+  document.addEventListener('mousemove',e=>{if(header&&e.clientY<=90){showHeader();scheduleHide();}});
+}
 
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});},{threshold:.1});
