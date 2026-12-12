@@ -11,7 +11,7 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const PORT = Number(process.env.PORT || 3000);
 const APP_BASE_URL = process.env.APP_BASE_URL || 'https://africangogo.com';
 const SITE_ENV = String(process.env.SITE_ENV || 'production').toLowerCase();
-const BUILD_VERSION = '20261118-noname1';
+const BUILD_VERSION = '20261118-noname2';
 
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
@@ -148,7 +148,7 @@ app.post('/api/enquiry', enquiryLimiter, async (req, res) => {
     const smtpUser = cleanLine(process.env.SMTP_USER, 255);
     const from = cleanLine(process.env.SMTP_FROM, 300) || `African GoGo via TimeShift Digital <${smtpUser}>`;
     const configuredTo = cleanLine(process.env.ENQUIRY_TO, 160);
-    const to = validEmail(configuredTo) ? configuredTo : 'info@africangogo.com';
+    const to = validEmail(configuredTo) ? configuredTo : 'paola@africangogo.com';
     const configuredBcc = cleanLine(process.env.MEDIATOR_BCC, 160);
     const bcc = validEmail(configuredBcc) ? configuredBcc : undefined;
     const subject = `African GoGo website enquiry from ${name}`;
