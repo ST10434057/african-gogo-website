@@ -349,3 +349,93 @@ html.media-loading body::after{white-space:nowrap}
   .contact-form-single{width:min(100%,calc(100% - 28px))}
   .contact-form-single .form-card{padding:24px!important}
 }
+
+
+/* RIBBON REFRESH — warm original African GOGO look */
+.hover-nav-page .site-header{
+  background:rgba(248,244,236,.975)!important;
+  border-bottom:1px solid rgba(32,50,38,.12)!important;
+  box-shadow:0 10px 28px rgba(24,32,25,.10)!important;
+  backdrop-filter:blur(18px) saturate(115%)!important;
+}
+.hover-nav-page .nav-shell{
+  min-height:92px!important;
+}
+.hover-nav-page .brand-copy strong{
+  color:#203226!important;
+}
+.hover-nav-page .brand-copy span{
+  color:#6b7869!important;
+}
+.hover-nav-page .main-nav a{
+  color:#34453a!important;
+  font-weight:750!important;
+}
+.hover-nav-page .main-nav a:hover{
+  background:rgba(95,115,95,.10)!important;
+  color:#203226!important;
+}
+.hover-nav-page .main-nav a.active{
+  background:#e8e8dd!important;
+  color:#203226!important;
+  box-shadow:inset 0 0 0 1px rgba(32,50,38,.035)!important;
+}
+.hover-nav-page .nav-cta{
+  background:#203226!important;
+  color:#fff!important;
+  border:1px solid #203226!important;
+  box-shadow:0 8px 20px rgba(32,50,38,.14)!important;
+  font-weight:850!important;
+}
+.hover-nav-page .nav-cta:hover{
+  background:#2c4233!important;
+  color:#fff!important;
+  border-color:#2c4233!important;
+}
+.hover-nav-page .menu-btn{
+  background:#f8f4ec!important;
+  border-color:rgba(32,50,38,.14)!important;
+}
+.hover-nav-page .menu-btn span,
+.hover-nav-page .menu-btn:before,
+.hover-nav-page .menu-btn:after{
+  background:#203226!important;
+}
+
+/* Fine heritage accent that echoes the red logo without making the ribbon red */
+.hover-nav-page .site-header::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:1px;
+  background:linear-gradient(90deg,transparent 0%,rgba(178,62,42,.28) 22%,rgba(32,50,38,.14) 52%,rgba(178,62,42,.22) 80%,transparent 100%);
+  pointer-events:none;
+}
+
+@media(max-width:860px){
+  .hover-nav-page .site-header{
+    background:rgba(248,244,236,.99)!important;
+  }
+  .hover-nav-page .main-nav{
+    background:#f8f4ec!important;
+    border-color:rgba(32,50,38,.12)!important;
+    box-shadow:0 18px 40px rgba(24,32,25,.14)!important;
+  }
+  .hover-nav-page .main-nav a{
+    color:#34453a!important;
+  }
+  .hover-nav-page .main-nav a:hover{
+    background:rgba(95,115,95,.10)!important;
+    color:#203226!important;
+  }
+  .hover-nav-page .main-nav a.active{
+    background:#e8e8dd!important;
+    color:#203226!important;
+  }
+  .hover-nav-page .nav-cta{
+    background:#203226!important;
+    color:#fff!important;
+  }
+}
