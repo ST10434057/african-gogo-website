@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const BUILD_VERSION = '20261118-multilang3';
+  const BUILD_VERSION = '20261118-logo-lang1';
   try {
     if (localStorage.getItem('agogoMediaReadyVersion') === BUILD_VERSION) {
       document.documentElement.classList.add('media-ready');

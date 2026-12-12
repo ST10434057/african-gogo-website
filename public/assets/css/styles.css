@@ -467,19 +467,19 @@ html.media-loading body::after{white-space:nowrap}
 }
 
 
-/* OFFICIAL AFRICAN GOGO LOGO INTEGRATION 20261002-logo3 */
+/* OFFICIAL AFRICAN GOGO LOGO INTEGRATION 20261118-logo-lang1 */
 .brand{gap:0!important;display:flex!important;align-items:center!important;min-width:0!important}
 .brand-logo{display:block!important;width:auto!important;height:72px!important;max-width:132px!important;object-fit:contain!important;filter:drop-shadow(0 2px 4px rgba(20,28,22,.06));user-select:none!important;-webkit-user-drag:none!important}
 .hover-nav-page .brand-logo{height:72px!important;width:auto!important}
 .footer-logo-card{width:min(300px,100%);background:#fff;border-radius:20px;padding:10px 12px;box-shadow:0 12px 32px rgba(0,0,0,.14);margin-bottom:18px}
 .footer-logo{display:block;width:100%;height:auto;border-radius:12px;user-select:none;-webkit-user-drag:none}
 .footer-brand p{max-width:390px!important;margin-top:0}
-html.media-loading body::after{width:min(88vw,620px)!important;min-height:245px;padding-top:166px!important;background-image:url('/assets/img/african-gogo-logo-header.png?v=20261002-logo3');background-repeat:no-repeat;background-position:top center;background-size:230px auto!important;display:flex;align-items:flex-start;justify-content:center;box-sizing:border-box}
+html.media-loading body::after{width:min(88vw,620px)!important;min-height:245px;padding-top:166px!important;background-image:url('/assets/img/african-gogo-logo-header.png?v=20261118-logo-lang1');background-repeat:no-repeat;background-position:top center;background-size:230px auto!important;display:flex;align-items:flex-start;justify-content:center;box-sizing:border-box}
 @media(max-width:860px){.brand-logo,.hover-nav-page .brand-logo{height:60px!important;max-width:112px!important}.footer-logo-card{width:min(270px,100%)}}
 @media(max-width:640px){.brand-logo,.hover-nav-page .brand-logo{height:54px!important;max-width:102px!important}html.media-loading body::after{background-size:190px auto!important;padding-top:142px!important;min-height:220px}}
 
 
-/* OFFICIAL LOGO REFINEMENT 20261002-logo3
+/* OFFICIAL LOGO REFINEMENT 20261118-logo-lang1
    Use the supplied colourful African GOGO mark at a readable size
    while keeping the ribbon at its original height. */
 .brand{
@@ -531,7 +531,7 @@ html.media-loading body::after{
   .brand-logo,.hover-nav-page .brand-logo{height:58px!important}
 }
 
-/* FINAL AFRICAN GOGO LOGO 20261002-logo3 */
+/* FINAL AFRICAN GOGO LOGO 20261118-logo-lang1 */
 .brand-logo,
 .hover-nav-page .brand-logo{
   height:68px!important;
@@ -832,3 +832,19 @@ html.media-loading body::after{
   .who-quote-panel{padding:32px 24px;border-radius:24px}
   .who-quote{font-size:2.3rem}
 }
+
+
+/* MULTILINGUAL PERSONALISED LOGOS 20261118-logo-lang1 */
+html{--loader-logo:url('/assets/img/logos/african-gogo-logo-en.png?v=20261118-logo-lang1')}
+html[data-site-lang="it"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-it.png?v=20261118-logo-lang1')}
+html[data-site-lang="fr"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-fr.png?v=20261118-logo-lang1')}
+html[data-site-lang="pt"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-pt.png?v=20261118-logo-lang1')}
+html[data-site-lang="es"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-es.png?v=20261118-logo-lang1')}
+html[data-site-lang="de"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-de.png?v=20261118-logo-lang1')}
+html[data-site-lang="nl"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-nl.png?v=20261118-logo-lang1')}
+html[data-site-lang="af"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-af.png?v=20261118-logo-lang1')}
+html[data-site-lang="zu"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-zu.png?v=20261118-logo-lang1')}
+html[data-site-lang="st"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-st.png?v=20261118-logo-lang1')}
+html[data-site-lang="el"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-el.png?v=20261118-logo-lang1')}
+html.media-loading body::after{background-image:var(--loader-logo)!important;background-repeat:no-repeat!important;background-position:top center!important;background-size:260px auto!important;padding-top:172px!important;min-height:250px!important;}
+@media(max-width:640px){html.media-loading body::after{background-size:210px auto!important;padding-top:150px!important;min-height:225px!important;}}
