@@ -1,5 +1,5 @@
 'use strict';
-const BUILD_VERSION = '20261029-punctuation1';
+const BUILD_VERSION = '20261029-layout5';
 const MEDIA = [
   '/assets/img/client-photos/01-home-hero.jpg?v=' + BUILD_VERSION,
   '/assets/img/client-photos/02-home-wildlife.jpg?v=' + BUILD_VERSION,
