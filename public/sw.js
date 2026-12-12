@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '20261118-headerblend1';
+const VERSION = '20261118-headerfit2';
 const STATIC_CACHE = 'african-gogo-static-' + VERSION;
 const PHOTO_CACHE = 'african-gogo-photos-' + VERSION;
 const PAGE_CACHE = 'african-gogo-pages-' + VERSION;
