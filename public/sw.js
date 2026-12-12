@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '20261001-logo1';
+const VERSION = '20261001-logo2';
 const STATIC_CACHE = 'african-gogo-static-' + VERSION;
 const PHOTO_CACHE = 'african-gogo-photos-' + VERSION;
 const PHOTOS = [
@@ -22,8 +22,7 @@ const STATIC = [
   '/assets/js/boot.js?v=' + VERSION,
   '/assets/js/main.js?v=' + VERSION,
   '/assets/img/ag-mark.svg?v=' + VERSION,
-  '/assets/img/african-gogo-logo-header.png?v=' + VERSION,
-  '/assets/img/african-gogo-logo-full.jpg?v=' + VERSION
+  '/assets/img/african-gogo-logo-new.png?v=' + VERSION
 ];
 
 self.addEventListener('install', (event) => {
