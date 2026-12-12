@@ -1,5 +1,10 @@
 'use strict';
-const BUILD_VERSION = '20261118-noname2';
+const BUILD_VERSION = '20261118-multilang1';
+
+const FORM_I18N = {"en":{"sending":"Sending your enquiry...","sendingShort":"Sending...","sent":"Thank you. Your enquiry has been sent to African GoGo.","failed":"Unable to send your enquiry. Please try again."},"fr":{"sending":"Envoi de votre demande...","sendingShort":"Envoi...","sent":"Merci. Votre demande a été envoyée à African GoGo.","failed":"Impossible d’envoyer votre demande. Veuillez réessayer."},"it":{"sending":"Invio della richiesta...","sendingShort":"Invio...","sent":"Grazie. La tua richiesta è stata inviata ad African GoGo.","failed":"Impossibile inviare la richiesta. Riprova."},"pt":{"sending":"A enviar o seu pedido...","sendingShort":"A enviar...","sent":"Obrigado. O seu pedido foi enviado à African GoGo.","failed":"Não foi possível enviar o seu pedido. Tente novamente."},"es":{"sending":"Enviando tu consulta...","sendingShort":"Enviando...","sent":"Gracias. Tu consulta ha sido enviada a African GoGo.","failed":"No se pudo enviar tu consulta. Inténtalo de nuevo."},"de":{"sending":"Ihre Anfrage wird gesendet...","sendingShort":"Wird gesendet...","sent":"Vielen Dank. Ihre Anfrage wurde an African GoGo gesendet.","failed":"Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut."},"nl":{"sending":"Uw aanvraag wordt verzonden...","sendingShort":"Verzenden...","sent":"Dank u. Uw aanvraag is naar African GoGo verzonden.","failed":"Uw aanvraag kon niet worden verzonden. Probeer het opnieuw."},"af":{"sending":"Jou navraag word gestuur...","sendingShort":"Stuur...","sent":"Dankie. Jou navraag is aan African GoGo gestuur.","failed":"Jou navraag kon nie gestuur word nie. Probeer asseblief weer."},"zu":{"sending":"Umbuzo wakho uyathunyelwa...","sendingShort":"Iyathumela...","sent":"Siyabonga. Umbuzo wakho uthunyelwe ku-African GoGo.","failed":"Umbuzo wakho awukwazanga ukuthunyelwa. Sicela uzame futhi."},"st":{"sending":"Potso ya hao e a romelwa...","sendingShort":"E a romelwa...","sent":"Re a leboha. Potso ya hao e rometswe ho African GoGo.","failed":"Potso ya hao ha e a kgona ho romelwa. Ka kopo leka hape."},"el":{"sending":"Αποστολή του αιτήματός σας...","sendingShort":"Αποστολή...","sent":"Ευχαριστούμε. Το αίτημά σας στάλθηκε στην African GoGo.","failed":"Δεν ήταν δυνατή η αποστολή του αιτήματός σας. Δοκιμάστε ξανά."}};
+const SITE_LANG = document.documentElement.getAttribute('data-site-lang') || document.documentElement.lang || 'en';
+const FORM_T = FORM_I18N[SITE_LANG] || FORM_I18N.en;
+
 const MEDIA = [
   '/assets/img/client-photos/01-home-hero.jpg?v=' + BUILD_VERSION,
   '/assets/img/client-photos/02-home-wildlife.jpg?v=' + BUILD_VERSION,
@@ -12,7 +17,8 @@ const MEDIA = [
   '/assets/img/client-photos/09-contact-safari.jpg?v=' + BUILD_VERSION,
   '/assets/img/client-photos/10-contact-landscape.jpg?v=' + BUILD_VERSION,
   '/assets/img/client-photos/11-what-hero.jpg?v=' + BUILD_VERSION,
-  '/assets/img/client-photos/12-who-hero.jpg?v=' + BUILD_VERSION
+  '/assets/img/client-photos/12-who-hero.jpg?v=' + BUILD_VERSION,
+  '/assets/img/client-photos/13-who-meerkat-sunset.jpg?v=' + BUILD_VERSION
 ];
 
 function setLoadProgress(done, total) {
@@ -160,10 +166,10 @@ if (form) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     status.className = 'form-status';
-    status.textContent = 'Sending your enquiry...';
+    status.textContent = FORM_T.sending;
     const button = form.querySelector('button[type="submit"]');
     const original = button.textContent;
-    button.disabled = true; button.textContent = 'Sending...';
+    button.disabled = true; button.textContent = FORM_T.sendingShort;
     try {
       const data = Object.fromEntries(new FormData(form).entries());
       const response = await fetch('/api/enquiry', {
@@ -173,13 +179,13 @@ if (form) {
         body: JSON.stringify(data)
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || 'Unable to send your enquiry');
+      if (!response.ok) throw new Error(SITE_LANG === 'en' ? (result.error || 'Unable to send your enquiry') : FORM_T.failed);
       form.reset(); resetStartedAt();
       status.className = 'form-status success';
-      status.textContent = 'Thank you. Your enquiry has been sent to African GoGo.';
+      status.textContent = FORM_T.sent;
     } catch (err) {
       status.className = 'form-status error';
-      status.textContent = err.message || 'Unable to send your enquiry. Please try again.';
+      status.textContent = FORM_T.failed;
     } finally { button.disabled = false; button.textContent = original; }
   });
 }

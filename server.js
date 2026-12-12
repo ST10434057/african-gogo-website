@@ -11,7 +11,7 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const PORT = Number(process.env.PORT || 3000);
 const APP_BASE_URL = process.env.APP_BASE_URL || 'https://africangogo.com';
 const SITE_ENV = String(process.env.SITE_ENV || 'production').toLowerCase();
-const BUILD_VERSION = '20261118-noname2';
+const BUILD_VERSION = '20261118-multilang1';
 
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
@@ -47,6 +47,39 @@ app.use(helmet({
   hsts: { maxAge: 31536000, includeSubDomains: true, preload: false },
   referrerPolicy: { policy: 'strict-origin-when-cross-origin' }
 }));
+
+
+const LANGUAGE_DIRS = new Map([
+  ['it','it'], ['fr','fr'], ['pt','pt'], ['es','es'], ['de','de'], ['nl','nl'],
+  ['af','af'], ['zu','zu'], ['st','st'], ['sot','st'], ['el','el']
+]);
+const LOCALISABLE_PATHS = new Set(['/', '/index.html', '/what.html', '/who.html', '/ideas.html', '/contact.html']);
+function preferredSiteLanguage(req) {
+  const raw = String(req.get('accept-language') || '').trim();
+  if (!raw) return 'en';
+  const ranked = raw.split(',').map((item, index) => {
+    const parts = item.trim().split(';');
+    const tag = (parts[0] || '').toLowerCase();
+    const qMatch = (parts[1] || '').match(/q=([0-9.]+)/i);
+    return { tag, q: qMatch ? Number(qMatch[1]) : 1, index };
+  }).filter(x => x.tag && Number.isFinite(x.q) && x.q > 0).sort((a,b) => b.q-a.q || a.index-b.index);
+  for (const {tag} of ranked) {
+    const base = tag.split('-')[0];
+    if (LANGUAGE_DIRS.has(base)) return LANGUAGE_DIRS.get(base);
+    if (base === 'en') return 'en';
+  }
+  return 'en';
+}
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  if (!LOCALISABLE_PATHS.has(req.path)) return next();
+  if (String(req.query.lang || '').toLowerCase() === 'en') return next();
+  const lang = preferredSiteLanguage(req);
+  if (lang === 'en') return next();
+  const file = req.path === '/' || req.path === '/index.html' ? '' : req.path.slice(1);
+  const target = file ? `/${lang}/${file}` : `/${lang}/`;
+  return res.redirect(302, target);
+});
 
 app.use(compression({ threshold: 1024 }));
 app.use(express.json({ limit: '24kb', strict: true }));

@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '20261118-noname2';
+const VERSION = '20261118-multilang1';
 const STATIC_CACHE = 'african-gogo-static-' + VERSION;
 const PHOTO_CACHE = 'african-gogo-photos-' + VERSION;
 const PHOTOS = [
@@ -14,7 +14,8 @@ const PHOTOS = [
   '/assets/img/client-photos/09-contact-safari.jpg?v=' + VERSION,
   '/assets/img/client-photos/10-contact-landscape.jpg?v=' + VERSION,
   '/assets/img/client-photos/11-what-hero.jpg?v=' + VERSION,
-  '/assets/img/client-photos/12-who-hero.jpg?v=' + VERSION
+  '/assets/img/client-photos/12-who-hero.jpg?v=' + VERSION,
+  '/assets/img/client-photos/13-who-meerkat-sunset.jpg?v=' + VERSION
 ];
 const STATIC = [
   '/', '/index.html', '/what.html', '/who.html', '/ideas.html', '/contact.html', '/404.html',
