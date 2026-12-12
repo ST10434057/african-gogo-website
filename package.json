@@ -1,12 +1,12 @@
 {
   "name": "african-gogo-website",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": true,
   "description": "African GOGO production website with secure TimeShift Digital mediated enquiry email",
   "main": "passenger.cjs",
   "scripts": {
     "start": "node passenger.cjs",
-    "check": "node --check server.js && node --check public/assets/js/boot.js && node --check public/assets/js/main.js"
+    "check": "node --check server.js && node --check public/sw.js && node --check public/assets/js/boot.js && node --check public/assets/js/main.js"
   },
   "engines": {
     "node": ">=20"

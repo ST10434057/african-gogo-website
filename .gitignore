@@ -1,6 +1,0 @@
-.env
-node_modules/
-stderr.log
-*.log
-tmp/
-.DS_Store

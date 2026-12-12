@@ -1,19 +1,18 @@
-
 'use strict';
-const BUILD_VERSION = '20260930-prod1';
+const BUILD_VERSION = '20261001-media1';
 const MEDIA = [
-  ['/assets/img/client-photos/01-home-hero.jpg?v=' + BUILD_VERSION],
-  ['/assets/img/client-photos/02-home-wildlife.jpg?v=' + BUILD_VERSION],
-  ['/assets/img/client-photos/03-home-journey.jpg?v=' + BUILD_VERSION],
-  ['/assets/img/client-photos/04-home-travel-ideas.jpg?v=' + BUILD_VERSION],
-  ['/assets/img/client-photos/05-what-safari.jpg?v=' + BUILD_VERSION],
-  ['/assets/img/client-photos/06-who-about.jpg?v=' + BUILD_VERSION],
-  ['/assets/img/client-photos/07-ideas-wildlife.jpg?v=' + BUILD_VERSION],
-  ['/assets/img/client-photos/08-ideas-coast.jpg?v=' + BUILD_VERSION],
-  ['/assets/img/client-photos/09-contact-safari.jpg?v=' + BUILD_VERSION],
-  ['/assets/img/client-photos/10-contact-landscape.jpg?v=' + BUILD_VERSION],
-  ['/assets/img/client-photos/11-what-hero.jpg?v=' + BUILD_VERSION, '/assets/img/client-photos/05-what-safari.jpg?v=' + BUILD_VERSION],
-  ['/assets/img/client-photos/12-who-hero.jpg?v=' + BUILD_VERSION, '/assets/img/client-photos/06-who-about.jpg?v=' + BUILD_VERSION]
+  '/assets/img/client-photos/01-home-hero.jpg?v=' + BUILD_VERSION,
+  '/assets/img/client-photos/02-home-wildlife.jpg?v=' + BUILD_VERSION,
+  '/assets/img/client-photos/03-home-journey.jpg?v=' + BUILD_VERSION,
+  '/assets/img/client-photos/04-home-travel-ideas.jpg?v=' + BUILD_VERSION,
+  '/assets/img/client-photos/05-what-safari.jpg?v=' + BUILD_VERSION,
+  '/assets/img/client-photos/06-who-about.jpg?v=' + BUILD_VERSION,
+  '/assets/img/client-photos/07-ideas-wildlife.jpg?v=' + BUILD_VERSION,
+  '/assets/img/client-photos/08-ideas-coast.jpg?v=' + BUILD_VERSION,
+  '/assets/img/client-photos/09-contact-safari.jpg?v=' + BUILD_VERSION,
+  '/assets/img/client-photos/10-contact-landscape.jpg?v=' + BUILD_VERSION,
+  '/assets/img/client-photos/11-what-hero.jpg?v=' + BUILD_VERSION,
+  '/assets/img/client-photos/12-who-hero.jpg?v=' + BUILD_VERSION
 ];
 
 function setLoadProgress(done, total) {
@@ -21,52 +20,77 @@ function setLoadProgress(done, total) {
   document.documentElement.setAttribute('data-media-progress', String(percent));
 }
 
-function loadAndDecode(primary, fallback) {
+function loadAndDecode(url) {
   return new Promise((resolve) => {
     const image = new Image();
     image.decoding = 'async';
-    let usedFallback = false;
     image.onload = async () => {
       try { if (typeof image.decode === 'function') await image.decode(); } catch (_) {}
       resolve({ ok: true, url: image.currentSrc || image.src });
     };
-    image.onerror = () => {
-      if (!usedFallback && fallback) {
-        usedFallback = true;
-        image.src = fallback;
-        return;
-      }
-      resolve({ ok: false, url: primary });
-    };
-    image.src = primary;
+    image.onerror = () => resolve({ ok: false, url });
+    image.src = url;
   });
 }
 
-function finishLoader() {
-  document.documentElement.classList.remove('media-loading');
-  document.documentElement.classList.add('media-ready');
-  try { sessionStorage.setItem('agogoMediaReadyVersion', BUILD_VERSION); } catch (_) {}
+async function installPersistentMediaCache() {
+  if (!('serviceWorker' in navigator)) return false;
+  try {
+    const registration = await navigator.serviceWorker.register('/sw.js?v=' + BUILD_VERSION, { scope: '/', updateViaCache: 'none' });
+    await registration.update().catch(() => undefined);
+    await Promise.race([
+      navigator.serviceWorker.ready,
+      new Promise((resolve) => setTimeout(resolve, 8000))
+    ]);
+    return true;
+  } catch (error) {
+    console.warn('African GOGO persistent image cache could not be installed', error);
+    return false;
+  }
 }
 
-async function prepareAllMediaOnFirstOpen() {
-  if (!document.documentElement.classList.contains('media-loading')) return;
+function markMediaReady() {
+  document.documentElement.classList.remove('media-loading');
+  document.documentElement.classList.add('media-ready');
+  document.documentElement.setAttribute('data-media-progress', '100');
+  try {
+    localStorage.setItem('agogoMediaReadyVersion', BUILD_VERSION);
+    sessionStorage.setItem('agogoMediaReadyVersion', BUILD_VERSION);
+  } catch (_) {}
+}
+
+async function warmAllPhotography() {
   let done = 0;
   setLoadProgress(0, MEDIA.length);
-  const tasks = MEDIA.map(([primary, fallback]) => loadAndDecode(primary, fallback).then((result) => {
+  const results = await Promise.all(MEDIA.map((url) => loadAndDecode(url).then((result) => {
     done += 1;
     setLoadProgress(done, MEDIA.length);
     return result;
-  }));
-  const results = await Promise.all(tasks);
-  const failed = results.filter((r) => !r.ok);
-  if (failed.length) console.warn('Some African GOGO images could not be preloaded', failed.map((r) => r.url));
-  finishLoader();
+  })));
+  const failed = results.filter((item) => !item.ok);
+  if (failed.length) console.warn('Some African GOGO images could not be preloaded', failed.map((item) => item.url));
+  return failed.length === 0;
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prepareAllMediaOnFirstOpen, { once: true });
-else prepareAllMediaOnFirstOpen();
+async function prepareSiteMedia() {
+  const firstOpenThisBuild = document.documentElement.classList.contains('media-loading');
+  if (firstOpenThisBuild) {
+    // First opening of this build: download and decode every photograph before revealing the site.
+    await warmAllPhotography();
+    // Then install a persistent cache so later page changes reuse the already-downloaded files.
+    await installPersistentMediaCache();
+    markMediaReady();
+  } else {
+    // Returning navigation: never hold the page; ensure the persistent cache remains active.
+    installPersistentMediaCache();
+  }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prepareSiteMedia, { once: true });
+else prepareSiteMedia();
 
 // Safe image fallbacks are implemented here instead of inline onerror handlers so CSP can stay strict.
+
 document.querySelectorAll('img[data-fallback-src]').forEach((img) => {
   img.addEventListener('error', () => {
     const fallback = img.dataset.fallbackSrc;
