@@ -684,3 +684,102 @@ html.media-loading body::after{
     max-height: 62px !important;
   }
 }
+
+
+/* BIGGER HEADER LOGO FIX 20261002-fastlogo6 */
+.site-header,
+.hover-nav-page .site-header {
+  overflow: visible !important;
+}
+.site-header .nav-shell,
+.hover-nav-page .site-header .nav-shell {
+  min-height: 112px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+.site-header .brand,
+.hover-nav-page .site-header .brand {
+  width: 410px !important;
+  min-width: 410px !important;
+  max-width: 410px !important;
+  height: 96px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  overflow: visible !important;
+}
+.site-header .brand-logo,
+.hover-nav-page .site-header .brand-logo,
+.site-header .brand img,
+.hover-nav-page .site-header .brand img {
+  width: 390px !important;
+  max-width: 390px !important;
+  height: auto !important;
+  max-height: 92px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+@media (max-width: 1200px) {
+  .site-header .brand,
+  .hover-nav-page .site-header .brand {
+    width: 340px !important;
+    min-width: 340px !important;
+    max-width: 340px !important;
+    height: 86px !important;
+  }
+  .site-header .brand-logo,
+  .hover-nav-page .site-header .brand-logo,
+  .site-header .brand img,
+  .hover-nav-page .site-header .brand img {
+    width: 320px !important;
+    max-width: 320px !important;
+    max-height: 82px !important;
+  }
+}
+@media (max-width: 900px) {
+  .site-header .nav-shell,
+  .hover-nav-page .site-header .nav-shell {
+    min-height: 96px !important;
+  }
+  .site-header .brand,
+  .hover-nav-page .site-header .brand {
+    width: 270px !important;
+    min-width: 270px !important;
+    max-width: 270px !important;
+    height: 76px !important;
+  }
+  .site-header .brand-logo,
+  .hover-nav-page .site-header .brand-logo,
+  .site-header .brand img,
+  .hover-nav-page .site-header .brand img {
+    width: 250px !important;
+    max-width: 250px !important;
+    max-height: 72px !important;
+  }
+}
+@media (max-width: 640px) {
+  .site-header .nav-shell,
+  .hover-nav-page .site-header .nav-shell {
+    min-height: 82px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+  .site-header .brand,
+  .hover-nav-page .site-header .brand {
+    width: 190px !important;
+    min-width: 190px !important;
+    max-width: 190px !important;
+    height: 64px !important;
+  }
+  .site-header .brand-logo,
+  .hover-nav-page .site-header .brand-logo,
+  .site-header .brand img,
+  .hover-nav-page .site-header .brand img {
+    width: 176px !important;
+    max-width: 176px !important;
+    max-height: 58px !important;
+  }
+}

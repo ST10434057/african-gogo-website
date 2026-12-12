@@ -1,5 +1,5 @@
 'use strict';
-const BUILD_VERSION = '20261002-fastlogo5';
+const BUILD_VERSION = '20261002-fastlogo6';
 const MEDIA = [
   '/assets/img/client-photos/01-home-hero.jpg?v=' + BUILD_VERSION,
   '/assets/img/client-photos/02-home-wildlife.jpg?v=' + BUILD_VERSION,
