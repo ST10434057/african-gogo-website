@@ -1,5 +1,5 @@
 
-const BUILD_VERSION = '20260930-fix6';
+const BUILD_VERSION = '20260930-fix7';
 const CLIENT_MEDIA = [
   'assets/img/client-photos/01-home-hero.jpg?v=' + BUILD_VERSION,
   'assets/img/client-photos/02-home-wildlife.jpg?v=' + BUILD_VERSION,
