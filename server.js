@@ -11,7 +11,7 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const PORT = Number(process.env.PORT || 3000);
 const APP_BASE_URL = process.env.APP_BASE_URL || 'https://africangogo.com';
 const SITE_ENV = String(process.env.SITE_ENV || 'production').toLowerCase();
-const BUILD_VERSION = '20261001-media1';
+const BUILD_VERSION = '20261001-logo1';
 
 app.disable('x-powered-by');
 app.set('trust proxy', 1);

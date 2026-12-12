@@ -465,3 +465,15 @@ html.media-loading body::after{white-space:nowrap}
   -webkit-text-fill-color:#fffdf6!important;
   transform:translateY(-1px);
 }
+
+
+/* OFFICIAL AFRICAN GOGO LOGO INTEGRATION 20261001-logo1 */
+.brand{gap:0!important;display:flex!important;align-items:center!important;min-width:0!important}
+.brand-logo{display:block!important;width:auto!important;height:72px!important;max-width:132px!important;object-fit:contain!important;filter:drop-shadow(0 2px 4px rgba(20,28,22,.06));user-select:none!important;-webkit-user-drag:none!important}
+.hover-nav-page .brand-logo{height:72px!important;width:auto!important}
+.footer-logo-card{width:min(300px,100%);background:#fff;border-radius:20px;padding:10px 12px;box-shadow:0 12px 32px rgba(0,0,0,.14);margin-bottom:18px}
+.footer-logo{display:block;width:100%;height:auto;border-radius:12px;user-select:none;-webkit-user-drag:none}
+.footer-brand p{max-width:390px!important;margin-top:0}
+html.media-loading body::after{width:min(88vw,620px)!important;min-height:245px;padding-top:166px!important;background-image:url('/assets/img/african-gogo-logo-header.png?v=20261001-logo1');background-repeat:no-repeat;background-position:top center;background-size:230px auto!important;display:flex;align-items:flex-start;justify-content:center;box-sizing:border-box}
+@media(max-width:860px){.brand-logo,.hover-nav-page .brand-logo{height:60px!important;max-width:112px!important}.footer-logo-card{width:min(270px,100%)}}
+@media(max-width:640px){.brand-logo,.hover-nav-page .brand-logo{height:54px!important;max-width:102px!important}html.media-loading body::after{background-size:190px auto!important;padding-top:142px!important;min-height:220px}}
