@@ -1,5 +1,5 @@
 
-const BUILD_VERSION = '20260930-fix4';
+const BUILD_VERSION = '20260930-fix6';
 const CLIENT_MEDIA = [
   'assets/img/client-photos/01-home-hero.jpg?v=' + BUILD_VERSION,
   'assets/img/client-photos/02-home-wildlife.jpg?v=' + BUILD_VERSION,
@@ -10,7 +10,9 @@ const CLIENT_MEDIA = [
   'assets/img/client-photos/07-ideas-wildlife.jpg?v=' + BUILD_VERSION,
   'assets/img/client-photos/08-ideas-coast.jpg?v=' + BUILD_VERSION,
   'assets/img/client-photos/09-contact-safari.jpg?v=' + BUILD_VERSION,
-  'assets/img/client-photos/10-contact-landscape.jpg?v=' + BUILD_VERSION
+  'assets/img/client-photos/10-contact-landscape.jpg?v=' + BUILD_VERSION,
+  'assets/img/client-photos/11-what-hero.jpg?v=' + BUILD_VERSION,
+  'assets/img/client-photos/12-who-hero.jpg?v=' + BUILD_VERSION
 ];
 
 function preloadImage(url) {
