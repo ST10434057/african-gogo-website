@@ -467,19 +467,19 @@ html.media-loading body::after{white-space:nowrap}
 }
 
 
-/* OFFICIAL AFRICAN GOGO LOGO INTEGRATION 20261118-logo-lang1 */
+/* OFFICIAL AFRICAN GOGO LOGO INTEGRATION 20261118-mobile1 */
 .brand{gap:0!important;display:flex!important;align-items:center!important;min-width:0!important}
 .brand-logo{display:block!important;width:auto!important;height:72px!important;max-width:132px!important;object-fit:contain!important;filter:drop-shadow(0 2px 4px rgba(20,28,22,.06));user-select:none!important;-webkit-user-drag:none!important}
 .hover-nav-page .brand-logo{height:72px!important;width:auto!important}
 .footer-logo-card{width:min(300px,100%);background:#fff;border-radius:20px;padding:10px 12px;box-shadow:0 12px 32px rgba(0,0,0,.14);margin-bottom:18px}
 .footer-logo{display:block;width:100%;height:auto;border-radius:12px;user-select:none;-webkit-user-drag:none}
 .footer-brand p{max-width:390px!important;margin-top:0}
-html.media-loading body::after{width:min(88vw,620px)!important;min-height:245px;padding-top:166px!important;background-image:url('/assets/img/african-gogo-logo-header.png?v=20261118-logo-lang1');background-repeat:no-repeat;background-position:top center;background-size:230px auto!important;display:flex;align-items:flex-start;justify-content:center;box-sizing:border-box}
+html.media-loading body::after{width:min(88vw,620px)!important;min-height:245px;padding-top:166px!important;background-image:url('/assets/img/african-gogo-logo-header.png?v=20261118-mobile1');background-repeat:no-repeat;background-position:top center;background-size:230px auto!important;display:flex;align-items:flex-start;justify-content:center;box-sizing:border-box}
 @media(max-width:860px){.brand-logo,.hover-nav-page .brand-logo{height:60px!important;max-width:112px!important}.footer-logo-card{width:min(270px,100%)}}
 @media(max-width:640px){.brand-logo,.hover-nav-page .brand-logo{height:54px!important;max-width:102px!important}html.media-loading body::after{background-size:190px auto!important;padding-top:142px!important;min-height:220px}}
 
 
-/* OFFICIAL LOGO REFINEMENT 20261118-logo-lang1
+/* OFFICIAL LOGO REFINEMENT 20261118-mobile1
    Use the supplied colourful African GOGO mark at a readable size
    while keeping the ribbon at its original height. */
 .brand{
@@ -531,7 +531,7 @@ html.media-loading body::after{
   .brand-logo,.hover-nav-page .brand-logo{height:58px!important}
 }
 
-/* FINAL AFRICAN GOGO LOGO 20261118-logo-lang1 */
+/* FINAL AFRICAN GOGO LOGO 20261118-mobile1 */
 .brand-logo,
 .hover-nav-page .brand-logo{
   height:68px!important;
@@ -834,17 +834,435 @@ html.media-loading body::after{
 }
 
 
-/* MULTILINGUAL PERSONALISED LOGOS 20261118-logo-lang1 */
-html{--loader-logo:url('/assets/img/logos/african-gogo-logo-en.png?v=20261118-logo-lang1')}
-html[data-site-lang="it"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-it.png?v=20261118-logo-lang1')}
-html[data-site-lang="fr"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-fr.png?v=20261118-logo-lang1')}
-html[data-site-lang="pt"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-pt.png?v=20261118-logo-lang1')}
-html[data-site-lang="es"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-es.png?v=20261118-logo-lang1')}
-html[data-site-lang="de"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-de.png?v=20261118-logo-lang1')}
-html[data-site-lang="nl"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-nl.png?v=20261118-logo-lang1')}
-html[data-site-lang="af"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-af.png?v=20261118-logo-lang1')}
-html[data-site-lang="zu"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-zu.png?v=20261118-logo-lang1')}
-html[data-site-lang="st"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-st.png?v=20261118-logo-lang1')}
-html[data-site-lang="el"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-el.png?v=20261118-logo-lang1')}
+/* MULTILINGUAL PERSONALISED LOGOS 20261118-mobile1 */
+html{--loader-logo:url('/assets/img/logos/african-gogo-logo-en.png?v=20261118-mobile1')}
+html[data-site-lang="it"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-it.png?v=20261118-mobile1')}
+html[data-site-lang="fr"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-fr.png?v=20261118-mobile1')}
+html[data-site-lang="pt"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-pt.png?v=20261118-mobile1')}
+html[data-site-lang="es"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-es.png?v=20261118-mobile1')}
+html[data-site-lang="de"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-de.png?v=20261118-mobile1')}
+html[data-site-lang="nl"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-nl.png?v=20261118-mobile1')}
+html[data-site-lang="af"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-af.png?v=20261118-mobile1')}
+html[data-site-lang="zu"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-zu.png?v=20261118-mobile1')}
+html[data-site-lang="st"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-st.png?v=20261118-mobile1')}
+html[data-site-lang="el"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-el.png?v=20261118-mobile1')}
 html.media-loading body::after{background-image:var(--loader-logo)!important;background-repeat:no-repeat!important;background-position:top center!important;background-size:260px auto!important;padding-top:172px!important;min-height:250px!important;}
 @media(max-width:640px){html.media-loading body::after{background-size:210px auto!important;padding-top:150px!important;min-height:225px!important;}}
+
+
+/* MOBILE + TABLET RESPONSIVE REFINEMENT 20261118-mobile1
+   Photo-first hero, uncropped photography, fluid type, cleaner touch navigation. */
+
+@media (max-width:1100px){
+  html{scroll-padding-top:88px}
+  body.hover-nav-page,
+  body.immersive-page,
+  .hover-nav-page,
+  .immersive-page{padding-top:88px!important}
+
+  .site-header,
+  .hover-nav-page .site-header,
+  .immersive-page .site-header{
+    transform:none!important;
+    background:rgba(248,244,236,.985)!important;
+    border-bottom:1px solid rgba(32,50,38,.12)!important;
+    box-shadow:0 8px 24px rgba(20,28,22,.10)!important;
+    backdrop-filter:blur(16px) saturate(115%)!important;
+  }
+  .site-header .nav-shell,
+  .hover-nav-page .site-header .nav-shell{
+    min-height:88px!important;
+    padding-top:6px!important;
+    padding-bottom:6px!important;
+    gap:12px!important;
+  }
+  .site-header .brand,
+  .hover-nav-page .site-header .brand{
+    width:230px!important;
+    min-width:0!important;
+    max-width:calc(100% - 64px)!important;
+    height:74px!important;
+    flex:0 1 auto!important;
+  }
+  .site-header .brand-logo,
+  .hover-nav-page .site-header .brand-logo,
+  .site-header .brand img,
+  .hover-nav-page .site-header .brand img{
+    width:220px!important;
+    max-width:100%!important;
+    max-height:70px!important;
+    height:auto!important;
+    object-fit:contain!important;
+    object-position:left center!important;
+  }
+
+  .menu-btn,
+  .hover-nav-page .menu-btn{
+    display:flex!important;
+    position:relative!important;
+    flex:0 0 46px!important;
+    width:46px!important;
+    height:46px!important;
+    min-width:46px!important;
+    min-height:46px!important;
+    border-radius:14px!important;
+    padding:0!important;
+    margin:0!important;
+    background:#203226!important;
+    border:1px solid rgba(32,50,38,.22)!important;
+    box-shadow:0 5px 16px rgba(32,50,38,.16)!important;
+  }
+  .menu-btn span,
+  .menu-btn:before,
+  .menu-btn:after,
+  .hover-nav-page .menu-btn span,
+  .hover-nav-page .menu-btn:before,
+  .hover-nav-page .menu-btn:after{
+    position:absolute!important;
+    left:50%!important;
+    width:20px!important;
+    height:2px!important;
+    margin:0!important;
+    background:#fff!important;
+    border-radius:999px!important;
+    transform:translateX(-50%)!important;
+    transform-origin:center!important;
+    transition:top .2s ease,transform .2s ease,opacity .2s ease!important;
+  }
+  .menu-btn:before,.hover-nav-page .menu-btn:before{top:15px!important}
+  .menu-btn span,.hover-nav-page .menu-btn span{top:21px!important}
+  .menu-btn:after,.hover-nav-page .menu-btn:after{top:27px!important}
+  .menu-btn[aria-expanded="true"]:before,.hover-nav-page .menu-btn[aria-expanded="true"]:before{top:21px!important;transform:translateX(-50%) rotate(45deg)!important}
+  .menu-btn[aria-expanded="true"] span,.hover-nav-page .menu-btn[aria-expanded="true"] span{opacity:0!important}
+  .menu-btn[aria-expanded="true"]:after,.hover-nav-page .menu-btn[aria-expanded="true"]:after{top:21px!important;transform:translateX(-50%) rotate(-45deg)!important}
+
+  .main-nav,
+  .hover-nav-page .main-nav{
+    position:fixed!important;
+    z-index:120!important;
+    top:94px!important;
+    left:14px!important;
+    right:14px!important;
+    display:none!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:5px!important;
+    max-height:calc(100dvh - 110px)!important;
+    overflow:auto!important;
+    padding:12px!important;
+    border-radius:20px!important;
+    background:#16231b!important;
+    border:1px solid rgba(255,255,255,.12)!important;
+    box-shadow:0 18px 50px rgba(15,25,18,.30)!important;
+  }
+  .main-nav.open,.hover-nav-page .main-nav.open{display:flex!important}
+  .main-nav a,.hover-nav-page .main-nav a{
+    min-height:46px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    padding:11px 14px!important;
+    border-radius:13px!important;
+    font-size:.96rem!important;
+    line-height:1.3!important;
+    color:#f8f3e9!important;
+    white-space:normal!important;
+  }
+  .main-nav a.active,.hover-nav-page .main-nav a.active{
+    background:#eee7d9!important;
+    color:#203226!important;
+  }
+  .main-nav .nav-cta,.hover-nav-page .main-nav .nav-cta{
+    justify-content:center!important;
+    width:100%!important;
+    margin-top:5px!important;
+    padding:12px 14px!important;
+    background:#e9dcc4!important;
+    color:#16231b!important;
+  }
+
+  /* Heroes become photo-first instead of desktop overlays squeezed onto small screens. */
+  .immersive-hero,
+  .home-immersive,
+  .what-immersive,
+  .who-immersive,
+  .ideas-immersive,
+  .contact-immersive{
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    display:flex!important;
+    flex-direction:column!important;
+    background:#16231b!important;
+  }
+  .immersive-hero-image,
+  .home-immersive .immersive-hero-image,
+  .what-immersive .immersive-hero-image,
+  .who-immersive .immersive-hero-image,
+  .ideas-immersive .immersive-hero-image,
+  .contact-immersive .immersive-hero-image{
+    position:relative!important;
+    inset:auto!important;
+    order:1!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+    display:block!important;
+    z-index:0!important;
+    background:#16231b!important;
+  }
+  .immersive-shade,
+  .immersive-hero .immersive-shade,
+  .contact-immersive .immersive-shade,
+  .ideas-immersive .immersive-shade,
+  .what-immersive .immersive-shade,
+  .who-immersive .immersive-shade{display:none!important}
+  .immersive-content,
+  .immersive-hero .immersive-content,
+  .contact-immersive-content{
+    position:relative!important;
+    order:2!important;
+    width:100%!important;
+    max-width:none!important;
+    height:auto!important;
+    min-height:0!important;
+    padding:32px clamp(22px,5vw,52px) 36px!important;
+    margin:0!important;
+    background:#16231b!important;
+    display:block!important;
+    text-align:left!important;
+    color:#fff!important;
+  }
+  .immersive-copy,
+  .immersive-hero .immersive-copy,
+  .contact-immersive .immersive-copy,
+  .ideas-immersive .immersive-copy,
+  .what-immersive .immersive-copy,
+  .who-immersive .immersive-copy{
+    width:100%!important;
+    max-width:720px!important;
+    margin:0!important;
+    text-align:left!important;
+    text-shadow:none!important;
+  }
+  .immersive-copy h1,
+  .immersive-hero .immersive-copy h1,
+  .contact-immersive .immersive-copy h1{
+    max-width:15ch!important;
+    margin:10px 0 16px!important;
+    font-size:clamp(2.45rem,7vw,3.8rem)!important;
+    line-height:.98!important;
+    letter-spacing:-.035em!important;
+    text-wrap:balance!important;
+  }
+  .immersive-copy p,
+  .immersive-hero .immersive-copy p,
+  .contact-immersive .immersive-copy p{
+    max-width:62ch!important;
+    margin:0!important;
+    font-size:1rem!important;
+    line-height:1.62!important;
+    color:rgba(255,255,255,.88)!important;
+  }
+  .immersive-hero .eyebrow.light,
+  .eyebrow.light{
+    justify-content:flex-start!important;
+    font-size:.69rem!important;
+    letter-spacing:.15em!important;
+  }
+  .immersive-hero .hero-actions,
+  .hero-actions{
+    justify-content:flex-start!important;
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:10px!important;
+    margin-top:22px!important;
+  }
+  .immersive-meta,.home-immersive .immersive-meta{display:none!important}
+
+  /* Editorial sections: less oversized type, more usable tablet spacing. */
+  .section{padding:72px 0!important}
+  .section.compact-top{padding-top:24px!important}
+  .section-title,
+  .display-title,
+  .page-title,
+  .story-copy .display-title,
+  .idea-feature-copy .display-title,
+  .contact-story-copy .contact-panel .display-title,
+  .who-approach-copy .display-title,
+  .who-experience-copy .display-title{
+    font-size:clamp(2.2rem,5.8vw,3.35rem)!important;
+    line-height:1.04!important;
+    letter-spacing:-.032em!important;
+    max-width:16ch!important;
+    text-wrap:balance!important;
+  }
+  .section-head{gap:20px!important;margin-bottom:30px!important}
+  .way-head{margin-bottom:34px!important}
+  .way-head p,.section-head p,.story-copy p,.idea-feature-copy p,.contact-copy,.who-approach-copy p,.who-experience-copy p{
+    font-size:.98rem!important;
+    line-height:1.65!important;
+  }
+
+  .story-grid,.story-grid.reverse,.who-approach-grid,.who-experience-grid,.idea-feature-grid,.contact-story-grid{
+    grid-template-columns:1fr!important;
+    gap:30px!important;
+  }
+  .story-grid.reverse .story-media,.story-grid.reverse .story-copy{order:initial!important}
+  .story-copy,.story-grid.reverse .story-copy,.who-approach-copy,.who-experience-copy{max-width:100%!important}
+
+  /* Preserve every photograph in full on tablet/phone. */
+  .story-media,.story-grid.story-tall .story-media,
+  .who-approach-media,.who-experience-media,
+  .idea-feature-media,.contact-story-media,
+  .image-pair figure,.single-feature-image,.landscape-break,.contact-secondary-image{
+    min-height:0!important;
+    height:auto!important;
+    aspect-ratio:auto!important;
+    overflow:hidden!important;
+  }
+  .story-media img,.story-grid.story-tall .story-media img,
+  .who-approach-media img,.who-experience-media img,
+  .idea-feature-media img,.contact-story-media img,
+  .image-pair img,.single-feature-image img,.landscape-break img,.contact-secondary-image img{
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    display:block!important;
+  }
+  .who-experience-media{order:-1!important}
+
+  .panel-grid,.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+  .stat-card,.service-card,.list-card,.contact-card,.form-card,.contact-panel{padding:22px!important}
+  .card-title{font-size:1.7rem!important;line-height:1.08!important}
+
+  .btn{
+    width:auto!important;
+    min-height:44px!important;
+    max-width:100%!important;
+    padding:12px 18px!important;
+    font-size:.91rem!important;
+    line-height:1.25!important;
+    white-space:normal!important;
+    text-align:center!important;
+  }
+  .cta-panel{gap:24px!important;padding:34px 30px!important}
+  .who-quote-panel{grid-template-columns:1fr!important;padding:38px 32px!important;gap:24px!important}
+  .who-quote{font-size:clamp(2rem,5.6vw,3.1rem)!important;line-height:1.06!important}
+
+  .field input,.field textarea,.field select{font-size:16px!important}
+  .footer-grid{gap:30px!important}
+  .footer-logo-card{width:min(280px,100%)!important}
+}
+
+@media (max-width:700px){
+  html{scroll-padding-top:78px}
+  body.hover-nav-page,
+  body.immersive-page,
+  .hover-nav-page,
+  .immersive-page{padding-top:78px!important}
+  .container{width:min(var(--max),calc(100% - 32px))!important}
+  .site-header .nav-shell,
+  .hover-nav-page .site-header .nav-shell{min-height:78px!important;padding:4px 0!important}
+  .site-header .brand,
+  .hover-nav-page .site-header .brand{
+    width:175px!important;
+    height:62px!important;
+    max-width:calc(100% - 60px)!important;
+  }
+  .site-header .brand-logo,
+  .hover-nav-page .site-header .brand-logo,
+  .site-header .brand img,
+  .hover-nav-page .site-header .brand img{
+    width:168px!important;
+    max-height:58px!important;
+  }
+  .menu-btn,.hover-nav-page .menu-btn{
+    flex-basis:44px!important;
+    width:44px!important;
+    height:44px!important;
+    min-width:44px!important;
+    min-height:44px!important;
+    border-radius:13px!important;
+  }
+  .main-nav,.hover-nav-page .main-nav{top:84px!important;left:10px!important;right:10px!important;border-radius:18px!important}
+
+  .immersive-content,
+  .immersive-hero .immersive-content,
+  .contact-immersive-content{padding:26px 18px 30px!important}
+  .immersive-copy h1,
+  .immersive-hero .immersive-copy h1,
+  .contact-immersive .immersive-copy h1{
+    max-width:100%!important;
+    font-size:clamp(2.15rem,9vw,2.85rem)!important;
+    line-height:1!important;
+    margin:8px 0 14px!important;
+  }
+  .immersive-copy p,
+  .immersive-hero .immersive-copy p,
+  .contact-immersive .immersive-copy p{font-size:.96rem!important;line-height:1.58!important}
+  .immersive-hero .hero-actions,.hero-actions{display:grid!important;grid-template-columns:1fr!important;gap:9px!important;margin-top:18px!important}
+  .hero-actions .btn{width:100%!important}
+
+  .section{padding:54px 0!important}
+  .section.compact-top{padding-top:16px!important}
+  .section-title,
+  .display-title,
+  .page-title,
+  .story-copy .display-title,
+  .idea-feature-copy .display-title,
+  .contact-story-copy .contact-panel .display-title,
+  .who-approach-copy .display-title,
+  .who-experience-copy .display-title{
+    max-width:100%!important;
+    font-size:clamp(1.95rem,8vw,2.55rem)!important;
+    line-height:1.06!important;
+    letter-spacing:-.028em!important;
+  }
+  .eyebrow{font-size:.67rem!important;letter-spacing:.14em!important}
+  .eyebrow:before{width:24px!important}
+  .section-head,.way-head{margin-bottom:26px!important}
+
+  .panel-grid,.service-grid,.idea-grid,.travel-style-grid,.destinations{grid-template-columns:1fr!important;gap:12px!important}
+  .stat-card,.service-card,.list-card,.contact-card,.form-card,.contact-panel{padding:20px!important;border-radius:20px!important}
+  .card-title{font-size:1.55rem!important}
+
+  .story-grid,.story-grid.reverse,.who-approach-grid,.who-experience-grid,.idea-feature-grid,.contact-story-grid{gap:24px!important}
+  .story-media,.who-approach-media,.who-experience-media,.idea-feature-media,.contact-story-media{border-radius:20px!important}
+
+  .btn{min-height:44px!important;padding:11px 16px!important;font-size:.9rem!important}
+  .cta-panel{padding:26px 20px!important;border-radius:22px!important}
+  .cta-panel .btn{width:100%!important}
+  .who-quote-panel{padding:28px 22px!important;border-radius:22px!important}
+  .who-quote{font-size:2rem!important}
+
+  .contact-form-single{width:calc(100% - 24px)!important}
+  .field-grid{grid-template-columns:1fr!important}
+  .footer-grid{gap:24px!important}
+  .footer-bottom{gap:8px!important;font-size:.8rem!important}
+  .footer-logo-card{width:min(240px,100%)!important}
+}
+
+@media (max-width:420px){
+  .container{width:min(var(--max),calc(100% - 24px))!important}
+  .site-header .brand,
+  .hover-nav-page .site-header .brand{width:158px!important}
+  .site-header .brand-logo,
+  .hover-nav-page .site-header .brand-logo,
+  .site-header .brand img,
+  .hover-nav-page .site-header .brand img{width:152px!important}
+  .immersive-content,
+  .immersive-hero .immersive-content,
+  .contact-immersive-content{padding-left:16px!important;padding-right:16px!important}
+  .immersive-copy h1,
+  .immersive-hero .immersive-copy h1,
+  .contact-immersive .immersive-copy h1{font-size:2.08rem!important}
+  .section-title,.display-title,.page-title{font-size:1.92rem!important}
+}

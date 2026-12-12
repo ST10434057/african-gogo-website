@@ -1,5 +1,5 @@
 'use strict';
-const BUILD_VERSION = '20261118-logo-lang1';
+const BUILD_VERSION = '20261118-mobile1';
 
 const FORM_I18N = {"en":{"sending":"Sending your enquiry...","sendingShort":"Sending...","sent":"Thank you. Your enquiry has been sent to African GoGo.","failed":"Unable to send your enquiry. Please try again."},"fr":{"sending":"Envoi de votre demande...","sendingShort":"Envoi...","sent":"Merci. Votre demande a été envoyée à African GoGo.","failed":"Impossible d’envoyer votre demande. Veuillez réessayer."},"it":{"sending":"Invio della richiesta...","sendingShort":"Invio...","sent":"Grazie. La tua richiesta è stata inviata ad African GoGo.","failed":"Impossibile inviare la richiesta. Riprova."},"pt":{"sending":"A enviar o seu pedido...","sendingShort":"A enviar...","sent":"Obrigado. O seu pedido foi enviado à African GoGo.","failed":"Não foi possível enviar o seu pedido. Tente novamente."},"es":{"sending":"Enviando tu consulta...","sendingShort":"Enviando...","sent":"Gracias. Tu consulta ha sido enviada a African GoGo.","failed":"No se pudo enviar tu consulta. Inténtalo de nuevo."},"de":{"sending":"Ihre Anfrage wird gesendet...","sendingShort":"Wird gesendet...","sent":"Vielen Dank. Ihre Anfrage wurde an African GoGo gesendet.","failed":"Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut."},"nl":{"sending":"Uw aanvraag wordt verzonden...","sendingShort":"Verzenden...","sent":"Dank u. Uw aanvraag is naar African GoGo verzonden.","failed":"Uw aanvraag kon niet worden verzonden. Probeer het opnieuw."},"af":{"sending":"Jou navraag word gestuur...","sendingShort":"Stuur...","sent":"Dankie. Jou navraag is aan African GoGo gestuur.","failed":"Jou navraag kon nie gestuur word nie. Probeer asseblief weer."},"zu":{"sending":"Umbuzo wakho uyathunyelwa...","sendingShort":"Iyathumela...","sent":"Siyabonga. Umbuzo wakho uthunyelwe ku-African GoGo.","failed":"Umbuzo wakho awukwazanga ukuthunyelwa. Sicela uzame futhi."},"st":{"sending":"Potso ya hao e a romelwa...","sendingShort":"E a romelwa...","sent":"Re a leboha. Potso ya hao e rometswe ho African GoGo.","failed":"Potso ya hao ha e a kgona ho romelwa. Ka kopo leka hape."},"el":{"sending":"Αποστολή του αιτήματός σας...","sendingShort":"Αποστολή...","sent":"Ευχαριστούμε. Το αίτημά σας στάλθηκε στην African GoGo.","failed":"Δεν ήταν δυνατή η αποστολή του αιτήματός σας. Δοκιμάστε ξανά."}};
 const SITE_LANG = document.documentElement.getAttribute('data-site-lang') || document.documentElement.lang || 'en';
@@ -110,19 +110,32 @@ const menuBtn = document.querySelector('.menu-btn');
 const nav = document.querySelector('.main-nav');
 const header = document.querySelector('.site-header');
 const hoverNavPage = document.body.classList.contains('hover-nav-page');
+const MOBILE_NAV_BREAKPOINT = 1100;
 let lastScrollY = window.scrollY;
 let revealTimer;
 function showHeader() { if (!header) return; header.classList.remove('nav-hidden'); header.classList.add('nav-visible'); }
 function hideHeader() { if (!header || nav?.classList.contains('open')) return; header.classList.add('nav-hidden'); header.classList.remove('nav-visible'); }
-function scheduleHide(delay = 900) { clearTimeout(revealTimer); revealTimer = setTimeout(() => { if (hoverNavPage && window.innerWidth > 860) hideHeader(); else if (window.scrollY > 70) hideHeader(); }, delay); }
+function scheduleHide(delay = 900) { clearTimeout(revealTimer); revealTimer = setTimeout(() => { if (hoverNavPage && window.innerWidth > MOBILE_NAV_BREAKPOINT) hideHeader(); else if (window.scrollY > 70) hideHeader(); }, delay); }
 if (menuBtn && nav) {
   menuBtn.addEventListener('click', () => {
     showHeader(); clearTimeout(revealTimer); nav.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', String(nav.classList.contains('open')));
   });
-  document.querySelectorAll('.main-nav a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }));
+  document.querySelectorAll('.main-nav a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }));  document.addEventListener('click', (event) => {
+    if (window.innerWidth > MOBILE_NAV_BREAKPOINT || !nav.classList.contains('open')) return;
+    if (nav.contains(event.target) || menuBtn.contains(event.target)) return;
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !nav.classList.contains('open')) return;
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.focus();
+  });
 }
-if (hoverNavPage && window.innerWidth > 860) {
+
+if (hoverNavPage && window.innerWidth > MOBILE_NAV_BREAKPOINT) {
   hideHeader();
   document.addEventListener('mousemove', (e) => {
     if (e.clientY <= 28) { showHeader(); clearTimeout(revealTimer); }

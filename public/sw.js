@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '20261118-logo-lang1';
+const VERSION = '20261118-mobile1';
 const STATIC_CACHE = 'african-gogo-static-' + VERSION;
 const PHOTO_CACHE = 'african-gogo-photos-' + VERSION;
 const PHOTOS = [
