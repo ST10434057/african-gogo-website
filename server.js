@@ -11,7 +11,7 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const PORT = Number(process.env.PORT || 3000);
 const APP_BASE_URL = process.env.APP_BASE_URL || 'https://africangogo.com';
 const SITE_ENV = String(process.env.SITE_ENV || 'production').toLowerCase();
-const BUILD_VERSION = '20261118-mobile1';
+const BUILD_VERSION = '20261118-perf1';
 
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
@@ -81,7 +81,7 @@ app.use((req, res, next) => {
   return res.redirect(302, target);
 });
 
-app.use(compression({ threshold: 1024 }));
+app.use(compression({ threshold: 512, level: 6 }));
 app.use(express.json({ limit: '24kb', strict: true }));
 
 const apiLimiter = rateLimit({
@@ -228,7 +228,9 @@ app.use(express.static(PUBLIC_DIR, {
       res.setHeader('Service-Worker-Allowed', '/');
     } else if (ext === '.html' || ext === '.xml' || ext === '.txt') {
       res.setHeader('Cache-Control', 'no-cache, must-revalidate');
-    } else if (['.jpg', '.jpeg', '.png', '.webp', '.avif', '.svg', '.css', '.js'].includes(ext)) {
+    } else if (['.jpg', '.jpeg', '.png', '.webp', '.avif'].includes(ext)) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable, no-transform');
+    } else if (['.svg', '.css', '.js'].includes(ext)) {
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     } else {
       res.setHeader('Cache-Control', 'public, max-age=86400');
