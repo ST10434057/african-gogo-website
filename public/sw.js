@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '20261118-perf1';
+const VERSION = '20261118-headerblend1';
 const STATIC_CACHE = 'african-gogo-static-' + VERSION;
 const PHOTO_CACHE = 'african-gogo-photos-' + VERSION;
 const PAGE_CACHE = 'african-gogo-pages-' + VERSION;
@@ -7,6 +7,7 @@ const CORE = [
   '/assets/css/styles.css?v=' + VERSION,
   '/assets/js/boot.js?v=' + VERSION,
   '/assets/js/main.js?v=' + VERSION,
+  '/assets/img/african-gogo-wordmark.webp?v=' + VERSION,
   '/favicon.ico?v=' + VERSION
 ];
 
