@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '20261002-fastlogo6';
+const VERSION = '20261028-clientcopy1';
 const STATIC_CACHE = 'african-gogo-static-' + VERSION;
 const PHOTO_CACHE = 'african-gogo-photos-' + VERSION;
 const PHOTOS = [

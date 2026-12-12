@@ -1,5 +1,5 @@
 'use strict';
-const BUILD_VERSION = '20261002-fastlogo6';
+const BUILD_VERSION = '20261028-clientcopy1';
 const MEDIA = [
   '/assets/img/client-photos/01-home-hero.jpg?v=' + BUILD_VERSION,
   '/assets/img/client-photos/02-home-wildlife.jpg?v=' + BUILD_VERSION,
@@ -44,7 +44,7 @@ async function installPersistentMediaCache() {
     ]);
     return true;
   } catch (error) {
-    console.warn('African GOGO persistent image cache could not be installed', error);
+    console.warn('African GoGo persistent image cache could not be installed', error);
     return false;
   }
 }
@@ -68,7 +68,7 @@ async function warmAllPhotography() {
     return result;
   })));
   const failed = results.filter((item) => !item.ok);
-  if (failed.length) console.warn('Some African GOGO images could not be preloaded', failed.map((item) => item.url));
+  if (failed.length) console.warn('Some African GoGo images could not be preloaded', failed.map((item) => item.url));
   return failed.length === 0;
 }
 

@@ -11,7 +11,7 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const PORT = Number(process.env.PORT || 3000);
 const APP_BASE_URL = process.env.APP_BASE_URL || 'https://africangogo.com';
 const SITE_ENV = String(process.env.SITE_ENV || 'production').toLowerCase();
-const BUILD_VERSION = '20261001-logo1';
+const BUILD_VERSION = '20261028-clientcopy1';
 
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
@@ -146,12 +146,12 @@ app.post('/api/enquiry', enquiryLimiter, async (req, res) => {
     if (!transporter) return res.status(503).json({ error: 'Email service is temporarily unavailable. Please contact Paola directly.' });
 
     const smtpUser = cleanLine(process.env.SMTP_USER, 255);
-    const from = cleanLine(process.env.SMTP_FROM, 300) || `African GOGO via TimeShift Digital <${smtpUser}>`;
+    const from = cleanLine(process.env.SMTP_FROM, 300) || `African GoGo via TimeShift Digital <${smtpUser}>`;
     const configuredTo = cleanLine(process.env.ENQUIRY_TO, 160);
     const to = validEmail(configuredTo) ? configuredTo : 'paola@africangogo.com';
     const configuredBcc = cleanLine(process.env.MEDIATOR_BCC, 160);
     const bcc = validEmail(configuredBcc) ? configuredBcc : undefined;
-    const subject = `African GOGO website enquiry from ${name}`;
+    const subject = `African GoGo website enquiry from ${name}`;
     const safe = {
       name: escapeHtml(name), email: escapeHtml(email), phone: escapeHtml(phone || 'Not supplied'),
       interest: escapeHtml(interest), message: escapeHtml(message).replace(/\n/g, '<br>')
@@ -165,12 +165,12 @@ app.post('/api/enquiry', enquiryLimiter, async (req, res) => {
       subject,
       disableFileAccess: true,
       disableUrlAccess: true,
-      text: `New African GOGO website enquiry\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not supplied'}\nInterest: ${interest}\n\nTrip details:\n${message}\n`,
-      html: `<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#1f241f"><h2 style="color:#203027">New African GOGO website enquiry</h2><table style="width:100%;border-collapse:collapse"><tr><td style="padding:8px 0;font-weight:bold">Name</td><td>${safe.name}</td></tr><tr><td style="padding:8px 0;font-weight:bold">Email</td><td>${safe.email}</td></tr><tr><td style="padding:8px 0;font-weight:bold">Phone</td><td>${safe.phone}</td></tr><tr><td style="padding:8px 0;font-weight:bold">Interest</td><td>${safe.interest}</td></tr></table><div style="margin-top:22px;padding:18px;background:#f7f3eb;border-radius:12px"><strong>Trip details</strong><p>${safe.message}</p></div><p style="font-size:12px;color:#607661">Sent securely through the African GOGO website via TimeShift Digital</p></div>`
+      text: `New African GoGo website enquiry\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not supplied'}\nInterest: ${interest}\n\nTrip details:\n${message}\n`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#1f241f"><h2 style="color:#203027">New African GoGo website enquiry</h2><table style="width:100%;border-collapse:collapse"><tr><td style="padding:8px 0;font-weight:bold">Name</td><td>${safe.name}</td></tr><tr><td style="padding:8px 0;font-weight:bold">Email</td><td>${safe.email}</td></tr><tr><td style="padding:8px 0;font-weight:bold">Phone</td><td>${safe.phone}</td></tr><tr><td style="padding:8px 0;font-weight:bold">Interest</td><td>${safe.interest}</td></tr></table><div style="margin-top:22px;padding:18px;background:#f7f3eb;border-radius:12px"><strong>Trip details</strong><p>${safe.message}</p></div><p style="font-size:12px;color:#607661">Sent securely through the African GoGo website via TimeShift Digital</p></div>`
     });
     res.json({ ok: true });
   } catch (error) {
-    console.error('African GOGO enquiry send failed', error && error.code ? error.code : 'MAIL_ERROR');
+    console.error('African GoGo enquiry send failed', error && error.code ? error.code : 'MAIL_ERROR');
     res.status(500).json({ error: 'We could not send your enquiry. Please try again or email Paola directly.' });
   }
 });
@@ -208,14 +208,14 @@ app.use((req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
 
-const server = app.listen(PORT, () => console.log(`African GOGO production app listening on ${PORT}`));
+const server = app.listen(PORT, () => console.log(`African GoGo production app listening on ${PORT}`));
 
 if (String(process.env.VERIFY_SMTP_ON_START || '').toLowerCase() === 'true' && transporter) {
-  transporter.verify().then(() => console.log('African GOGO SMTP verification succeeded')).catch((error) => console.error('African GOGO SMTP verification failed', error && error.code ? error.code : 'SMTP_ERROR'));
+  transporter.verify().then(() => console.log('African GoGo SMTP verification succeeded')).catch((error) => console.error('African GoGo SMTP verification failed', error && error.code ? error.code : 'SMTP_ERROR'));
 }
 
 function shutdown(signal) {
-  console.log(`African GOGO received ${signal}`);
+  console.log(`African GoGo received ${signal}`);
   server.close(() => process.exit(0));
   setTimeout(() => process.exit(1), 10000).unref();
 }
