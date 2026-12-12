@@ -314,3 +314,7 @@ html.media-loading,html.media-loading body{min-height:100%;background:var(--fore
     text-align:left!important;
   }
 }
+
+/* Production first-session media preparation */
+html.media-loading body::after{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.reveal{transition:none!important}.btn,.site-header{transition:none!important}}
