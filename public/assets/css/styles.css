@@ -276,3 +276,41 @@ html.media-loading,html.media-loading body{min-height:100%;background:var(--fore
   }
   .home-immersive .immersive-meta{display:none}
 }
+
+
+/* FIX8 universal bottom left hero headings */
+.immersive-hero .immersive-shade{
+  background:linear-gradient(90deg,rgba(18,34,25,.90) 0%,rgba(18,34,25,.64) 34%,rgba(18,34,25,.22) 64%,rgba(18,34,25,.04) 100%)!important;
+}
+.immersive-hero .immersive-content{
+  justify-content:flex-end!important;
+  align-items:flex-start!important;
+  text-align:left!important;
+}
+.immersive-hero .immersive-copy{
+  margin-left:0!important;
+  margin-right:auto!important;
+}
+.immersive-hero .immersive-copy p{
+  margin-left:0!important;
+  margin-right:auto!important;
+}
+.immersive-hero .eyebrow.light{
+  justify-content:flex-start!important;
+}
+.immersive-hero .hero-actions{
+  justify-content:flex-start!important;
+}
+.home-immersive .immersive-meta{
+  align-self:flex-start!important;
+  text-align:left!important;
+}
+@media(max-width:860px){
+  .immersive-hero .immersive-shade{
+    background:linear-gradient(0deg,rgba(18,34,25,.92) 0%,rgba(18,34,25,.64) 48%,rgba(18,34,25,.12) 100%)!important;
+  }
+  .immersive-hero .immersive-content{
+    align-items:flex-start!important;
+    text-align:left!important;
+  }
+}
