@@ -467,19 +467,19 @@ html.media-loading body::after{white-space:nowrap}
 }
 
 
-/* OFFICIAL AFRICAN GOGO LOGO INTEGRATION 20261118-headerfit2 */
+/* OFFICIAL AFRICAN GOGO LOGO INTEGRATION 20261118-headerright4 */
 .brand{gap:0!important;display:flex!important;align-items:center!important;min-width:0!important}
 .brand-logo{display:block!important;width:auto!important;height:72px!important;max-width:132px!important;object-fit:contain!important;filter:drop-shadow(0 2px 4px rgba(20,28,22,.06));user-select:none!important;-webkit-user-drag:none!important}
 .hover-nav-page .brand-logo{height:72px!important;width:auto!important}
 .footer-logo-card{width:min(300px,100%);background:#fff;border-radius:20px;padding:10px 12px;box-shadow:0 12px 32px rgba(0,0,0,.14);margin-bottom:18px}
 .footer-logo{display:block;width:100%;height:auto;border-radius:12px;user-select:none;-webkit-user-drag:none}
 .footer-brand p{max-width:390px!important;margin-top:0}
-html.media-loading body::after{width:min(88vw,620px)!important;min-height:245px;padding-top:166px!important;background-image:url('/assets/img/african-gogo-logo-header.png?v=20261118-headerfit2');background-repeat:no-repeat;background-position:top center;background-size:230px auto!important;display:flex;align-items:flex-start;justify-content:center;box-sizing:border-box}
+html.media-loading body::after{width:min(88vw,620px)!important;min-height:245px;padding-top:166px!important;background-image:url('/assets/img/african-gogo-logo-header.png?v=20261118-headerright4');background-repeat:no-repeat;background-position:top center;background-size:230px auto!important;display:flex;align-items:flex-start;justify-content:center;box-sizing:border-box}
 @media(max-width:860px){.brand-logo,.hover-nav-page .brand-logo{height:60px!important;max-width:112px!important}.footer-logo-card{width:min(270px,100%)}}
 @media(max-width:640px){.brand-logo,.hover-nav-page .brand-logo{height:54px!important;max-width:102px!important}html.media-loading body::after{background-size:190px auto!important;padding-top:142px!important;min-height:220px}}
 
 
-/* OFFICIAL LOGO REFINEMENT 20261118-headerfit2
+/* OFFICIAL LOGO REFINEMENT 20261118-headerright4
    Use the supplied colourful African GOGO mark at a readable size
    while keeping the ribbon at its original height. */
 .brand{
@@ -531,7 +531,7 @@ html.media-loading body::after{
   .brand-logo,.hover-nav-page .brand-logo{height:58px!important}
 }
 
-/* FINAL AFRICAN GOGO LOGO 20261118-headerfit2 */
+/* FINAL AFRICAN GOGO LOGO 20261118-headerright4 */
 .brand-logo,
 .hover-nav-page .brand-logo{
   height:68px!important;
@@ -834,23 +834,23 @@ html.media-loading body::after{
 }
 
 
-/* MULTILINGUAL PERSONALISED LOGOS 20261118-headerfit2 */
-html{--loader-logo:url('/assets/img/logos/african-gogo-logo-en.png?v=20261118-headerfit2')}
-html[data-site-lang="it"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-it.png?v=20261118-headerfit2')}
-html[data-site-lang="fr"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-fr.png?v=20261118-headerfit2')}
-html[data-site-lang="pt"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-pt.png?v=20261118-headerfit2')}
-html[data-site-lang="es"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-es.png?v=20261118-headerfit2')}
-html[data-site-lang="de"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-de.png?v=20261118-headerfit2')}
-html[data-site-lang="nl"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-nl.png?v=20261118-headerfit2')}
-html[data-site-lang="af"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-af.png?v=20261118-headerfit2')}
-html[data-site-lang="zu"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-zu.png?v=20261118-headerfit2')}
-html[data-site-lang="st"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-st.png?v=20261118-headerfit2')}
-html[data-site-lang="el"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-el.png?v=20261118-headerfit2')}
+/* MULTILINGUAL PERSONALISED LOGOS 20261118-headerright4 */
+html{--loader-logo:url('/assets/img/logos/african-gogo-logo-en.png?v=20261118-headerright4')}
+html[data-site-lang="it"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-it.png?v=20261118-headerright4')}
+html[data-site-lang="fr"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-fr.png?v=20261118-headerright4')}
+html[data-site-lang="pt"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-pt.png?v=20261118-headerright4')}
+html[data-site-lang="es"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-es.png?v=20261118-headerright4')}
+html[data-site-lang="de"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-de.png?v=20261118-headerright4')}
+html[data-site-lang="nl"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-nl.png?v=20261118-headerright4')}
+html[data-site-lang="af"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-af.png?v=20261118-headerright4')}
+html[data-site-lang="zu"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-zu.png?v=20261118-headerright4')}
+html[data-site-lang="st"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-st.png?v=20261118-headerright4')}
+html[data-site-lang="el"]{--loader-logo:url('/assets/img/logos/african-gogo-logo-el.png?v=20261118-headerright4')}
 html.media-loading body::after{background-image:var(--loader-logo)!important;background-repeat:no-repeat!important;background-position:top center!important;background-size:260px auto!important;padding-top:172px!important;min-height:250px!important;}
 @media(max-width:640px){html.media-loading body::after{background-size:210px auto!important;padding-top:150px!important;min-height:225px!important;}}
 
 
-/* MOBILE + TABLET RESPONSIVE REFINEMENT 20261118-headerfit2
+/* MOBILE + TABLET RESPONSIVE REFINEMENT 20261118-headerright4
    Photo-first hero, uncropped photography, fluid type, cleaner touch navigation. */
 
 @media (max-width:1100px){
@@ -1268,7 +1268,7 @@ html.media-loading body::after{background-image:var(--loader-logo)!important;bac
 }
 
 
-/* LOGO READABILITY UPDATE 20261118-headerfit2 */
+/* LOGO READABILITY UPDATE 20261118-headerright4 */
 .site-header,.hover-nav-page .site-header{overflow:visible!important;}
 .site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:98px!important;padding:8px 0!important;align-items:center!important;}
 .site-header .brand,.hover-nav-page .site-header .brand{align-items:center!important;gap:0!important;min-width:0!important;padding-block:0!important;}
@@ -1281,7 +1281,7 @@ html.media-loading body::after{background-size:290px auto!important;padding-top:
 @media (max-width:640px){.site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:82px!important;padding:6px 0!important}.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:162px!important;max-width:min(162px,48vw)!important;}html.media-loading body::after{background-size:220px auto!important;padding-top:162px!important;min-height:238px!important;}}
 
 
-/* PERFORMANCE PASS 20261118-headerfit2 */
+/* PERFORMANCE PASS 20261118-headerright4 */
 /* Defer rendering work for off-screen sections without changing layout or image files. */
 @supports (content-visibility:auto){
   main > .section{content-visibility:auto;contain-intrinsic-size:auto 820px;}
@@ -1289,7 +1289,7 @@ html.media-loading body::after{background-size:290px auto!important;padding-top:
 }
 
 
-/* CLEAN HEADER WORDMARK + MOBILE HERO BLEND 20261118-headerfit2 */
+/* CLEAN HEADER WORDMARK + MOBILE HERO BLEND 20261118-headerright4 */
 .site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:82px!important;padding:7px 0!important;}
 .site-header .brand,.hover-nav-page .site-header .brand{width:auto!important;height:auto!important;min-width:0!important;max-width:none!important;overflow:visible!important;padding:0!important;}
 .site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:220px!important;height:auto!important;max-width:220px!important;max-height:56px!important;object-fit:contain!important;object-position:left center!important;display:block!important;}
@@ -1315,7 +1315,7 @@ html.media-loading body::after{background-size:290px auto!important;padding-top:
 }
 
 
-/* HEADER WORDMARK FIT FIX 20261118-headerfit2 */
+/* HEADER WORDMARK FIT FIX 20261118-headerright4 */
 .site-header,.hover-nav-page .site-header{overflow:visible!important;}
 .site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:76px!important;padding:6px 0!important;}
 .site-header .brand,.hover-nav-page .site-header .brand{width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;overflow:visible!important;padding:0!important;display:flex!important;align-items:center!important;}
@@ -1323,3 +1323,26 @@ html.media-loading body::after{background-size:290px auto!important;padding-top:
 @media (max-width:1100px){.site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:72px!important}.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:160px!important;max-width:min(160px,38vw)!important;}}
 @media (max-width:700px){.site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:66px!important;padding:4px 0!important}.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:142px!important;max-width:min(142px,42vw)!important;}.main-nav,.hover-nav-page .main-nav{top:70px!important;}}
 @media (max-width:420px){.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:132px!important;max-width:42vw!important;}}
+
+
+/* RESTORE FULL HEADER LOGO - ALL LANGUAGES */
+.site-header,.hover-nav-page .site-header{overflow:visible!important;}
+.site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:86px!important;padding:8px 0!important;align-items:center!important;}
+.site-header .brand,.hover-nav-page .site-header .brand{display:flex!important;align-items:center!important;justify-content:flex-start!important;min-width:0!important;padding:0!important;overflow:visible!important;}
+.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:170px!important;max-width:min(170px,22vw)!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:left center!important;display:block!important;overflow:visible!important;}
+.site-header .brand-logo-wrap,.hover-nav-page .site-header .brand-logo-wrap{overflow:visible!important;}
+@media (max-width:1100px){.site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:82px!important;padding:7px 0!important}.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:156px!important;max-width:min(156px,28vw)!important;}}
+@media (max-width:860px){.site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:76px!important;padding:6px 0!important}.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:140px!important;max-width:min(140px,38vw)!important;}.main-nav,.hover-nav-page .main-nav{top:80px!important;}}
+@media (max-width:640px){.site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:72px!important;padding:5px 0!important}.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:128px!important;max-width:min(128px,40vw)!important;}.main-nav,.hover-nav-page .main-nav{top:74px!important;}}
+@media (max-width:420px){.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:118px!important;max-width:38vw!important;}}
+
+
+/* HEADER LOGO ICON LEFT TEXT RIGHT FIX 20261118-headerright4 */
+.site-header,.hover-nav-page .site-header{overflow:visible!important;}
+.site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:88px!important;padding:8px 0!important;align-items:center!important;}
+.site-header .brand,.hover-nav-page .site-header .brand{display:flex!important;align-items:center!important;justify-content:flex-start!important;padding:0!important;overflow:visible!important;min-width:0!important;}
+.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:238px!important;max-width:min(238px,29vw)!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:left center!important;display:block!important;overflow:visible!important;}
+@media (max-width:1100px){.site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:84px!important}.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:214px!important;max-width:min(214px,33vw)!important;}}
+@media (max-width:860px){.site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:80px!important;padding:6px 0!important}.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:188px!important;max-width:min(188px,45vw)!important;}.main-nav,.hover-nav-page .main-nav{top:82px!important;}}
+@media (max-width:640px){.site-header .nav-shell,.hover-nav-page .site-header .nav-shell{min-height:76px!important;padding:5px 0!important}.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:172px!important;max-width:min(172px,48vw)!important;}.main-nav,.hover-nav-page .main-nav{top:78px!important;}}
+@media (max-width:420px){.site-header .brand-logo,.hover-nav-page .site-header .brand-logo,.site-header .brand img,.hover-nav-page .site-header .brand img{width:160px!important;max-width:46vw!important;}}
