@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const BUILD_VERSION = '20261029-layout5';
+  const BUILD_VERSION = '20261029-layout6';
   try {
     if (localStorage.getItem('agogoMediaReadyVersion') === BUILD_VERSION) {
       document.documentElement.classList.add('media-ready');

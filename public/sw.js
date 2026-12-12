@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '20261029-layout5';
+const VERSION = '20261029-layout6';
 const STATIC_CACHE = 'african-gogo-static-' + VERSION;
 const PHOTO_CACHE = 'african-gogo-photos-' + VERSION;
 const PHOTOS = [
