@@ -560,3 +560,51 @@ html.media-loading body::after{
     max-width:190px!important;
   }
 }
+
+/* HEADER LOGO SIZE FIX */
+.site-header .brand{
+  width:330px!important;
+  min-width:330px!important;
+  max-width:330px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  overflow:visible!important;
+}
+.site-header .brand img,
+.site-header .brand .brand-logo,
+.hover-nav-page .site-header .brand img,
+.hover-nav-page .site-header .brand .brand-logo{
+  width:310px!important;
+  height:auto!important;
+  max-width:none!important;
+  max-height:82px!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  display:block!important;
+  transform:none!important;
+}
+@media(max-width:1024px){
+  .site-header .brand{
+    width:265px!important;
+    min-width:265px!important;
+    max-width:265px!important;
+  }
+  .site-header .brand img,
+  .site-header .brand .brand-logo{
+    width:250px!important;
+    max-height:76px!important;
+  }
+}
+@media(max-width:640px){
+  .site-header .brand{
+    width:190px!important;
+    min-width:190px!important;
+    max-width:190px!important;
+  }
+  .site-header .brand img,
+  .site-header .brand .brand-logo{
+    width:180px!important;
+    max-height:62px!important;
+  }
+}
