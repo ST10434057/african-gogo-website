@@ -1,39 +1,82 @@
+
+const BUILD_VERSION = '20260930-fix1';
 const CLIENT_MEDIA = [
-  'assets/img/client-photos/01-home-hero.jpg',
-  'assets/img/client-photos/02-home-wildlife.jpg',
-  'assets/img/client-photos/03-home-journey.jpg',
-  'assets/img/client-photos/04-home-travel-ideas.jpg',
-  'assets/img/client-photos/05-what-safari.jpg',
-  'assets/img/client-photos/06-who-about.jpg',
-  'assets/img/client-photos/07-ideas-wildlife.jpg',
-  'assets/img/client-photos/08-ideas-coast.jpg',
-  'assets/img/client-photos/09-contact-safari.jpg',
-  'assets/img/client-photos/10-contact-landscape.jpg'
+  'assets/img/client-photos/01-home-hero.jpg?v=' + BUILD_VERSION,
+  'assets/img/client-photos/02-home-wildlife.jpg?v=' + BUILD_VERSION,
+  'assets/img/client-photos/03-home-journey.jpg?v=' + BUILD_VERSION,
+  'assets/img/client-photos/04-home-travel-ideas.jpg?v=' + BUILD_VERSION,
+  'assets/img/client-photos/05-what-safari.jpg?v=' + BUILD_VERSION,
+  'assets/img/client-photos/06-who-about.jpg?v=' + BUILD_VERSION,
+  'assets/img/client-photos/07-ideas-wildlife.jpg?v=' + BUILD_VERSION,
+  'assets/img/client-photos/08-ideas-coast.jpg?v=' + BUILD_VERSION,
+  'assets/img/client-photos/09-contact-safari.jpg?v=' + BUILD_VERSION,
+  'assets/img/client-photos/10-contact-landscape.jpg?v=' + BUILD_VERSION
 ];
 
-function preloadAndDecode(url) {
+function preloadImage(url) {
   return new Promise((resolve) => {
     const image = new Image();
-    image.decoding = 'async';
-    image.onload = async () => {
-      try { if (typeof image.decode === 'function') await image.decode(); } catch (_) {}
-      resolve();
-    };
-    image.onerror = resolve;
+    image.onload = () => resolve(true);
+    image.onerror = () => resolve(false);
+    image.src = url;
+  });
+}
+
+function finishLoader() {
+  document.documentElement.classList.remove('media-loading');
+  document.documentElement.classList.add('media-ready');
+  try { sessionStorage.setItem('agogoMediaReady', '1'); } catch (_) {}
+}
+
+function startBackgroundPreload() {
+  CLIENT_MEDIA.forEach((url) => {
+    const image = new Image();
     image.src = url;
   });
 }
 
 async function prepareMediaOnce() {
   if (!document.documentElement.classList.contains('media-loading')) return;
-  const media = Promise.all(CLIENT_MEDIA.map(preloadAndDecode));
-  const safety = new Promise(resolve => setTimeout(resolve, 9000));
-  await Promise.race([media, safety]);
-  try { sessionStorage.setItem('agogoMediaReady', '1'); } catch (_) {}
-  document.documentElement.classList.remove('media-loading');
-  document.documentElement.classList.add('media-ready');
+  const shownBefore = (() => {
+    try { return sessionStorage.getItem('agogoLoaderShown') === '1'; } catch (_) { return true; }
+  })();
+
+  if (shownBefore) {
+    finishLoader();
+    startBackgroundPreload();
+    return;
+  }
+
+  const hero = document.querySelector('main img');
+  const heroSrc = hero ? (hero.currentSrc || hero.getAttribute('src') || '') : '';
+  const heroPromise = heroSrc ? preloadImage(heroSrc) : Promise.resolve(true);
+  const minimumDelay = new Promise((resolve) => setTimeout(resolve, 900));
+  const absoluteTimeout = new Promise((resolve) => setTimeout(resolve, 2200));
+
+  await Promise.race([
+    Promise.all([heroPromise, minimumDelay]),
+    absoluteTimeout
+  ]);
+
+  try { sessionStorage.setItem('agogoLoaderShown', '1'); } catch (_) {}
+  finishLoader();
+  startBackgroundPreload();
 }
-prepareMediaOnce();
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', prepareMediaOnce);
+} else {
+  prepareMediaOnce();
+}
+window.addEventListener('pageshow', () => {
+  if (document.documentElement.classList.contains('media-loading')) finishLoader();
+});
+window.addEventListener('load', () => {
+  if (document.documentElement.classList.contains('media-loading')) finishLoader();
+});
+setTimeout(() => {
+  if (document.documentElement.classList.contains('media-loading')) finishLoader();
+}, 2500);
 
 const menuBtn = document.querySelector('.menu-btn');
 const nav = document.querySelector('.main-nav');
@@ -47,10 +90,13 @@ if(menuBtn&&nav){menuBtn.addEventListener('click',()=>{showHeader();clearTimeout
 window.addEventListener('scroll',()=>{if(!header)return;const y=window.scrollY;header.classList.toggle('scrolled',y>24);if(y<70){showHeader();clearTimeout(revealTimer)}else if(y<lastScrollY-8){showHeader();scheduleHide()}else if(y>lastScrollY+8){hideHeader()}lastScrollY=y},{passive:true});
 document.addEventListener('mousemove',e=>{if(header&&e.clientY<=90){showHeader();scheduleHide();}});showHeader();
 
-const observer = new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});},{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+}
 
-// Deterrence against casual image saving or dragging. Browser-delivered images can never be made literally impossible to copy.
 document.querySelectorAll('img').forEach(img=>{img.draggable=false;});
 document.addEventListener('dragstart',e=>{if(e.target.closest('img,.protected-media'))e.preventDefault();});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('img,.protected-media'))e.preventDefault();});
@@ -61,10 +107,10 @@ if(form){
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     status.className='form-status';
-    status.textContent='Sending your enquiry';
+    status.textContent='Sending your enquiry...';
     const button=form.querySelector('button[type="submit"]');
     const original=button.textContent;
-    button.disabled=true;button.textContent='Sending';
+    button.disabled=true;button.textContent='Sending...';
     try{
       const data=Object.fromEntries(new FormData(form).entries());
       const response=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
@@ -72,10 +118,10 @@ if(form){
       if(!response.ok) throw new Error(result.error||'Unable to send your enquiry');
       form.reset();
       status.className='form-status success';
-      status.textContent='Thank you Your enquiry has been sent to Paola';
+      status.textContent='Thank you. Your enquiry has been sent to Paola.';
     }catch(err){
       status.className='form-status error';
-      status.textContent=err.message||'Unable to send your enquiry Please try again';
+      status.textContent=err.message||'Unable to send your enquiry. Please try again.';
     }finally{button.disabled=false;button.textContent=original;}
   });
 }

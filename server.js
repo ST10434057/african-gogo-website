@@ -111,9 +111,7 @@ app.use(express.static(PUBLIC_DIR, {
   lastModified: true,
   setHeaders(res, filePath) {
     const ext = path.extname(filePath).toLowerCase();
-    if (ext === '.html') res.setHeader('Cache-Control', 'no-cache');
-    else if (['.jpg','.jpeg','.png','.webp','.svg'].includes(ext)) res.setHeader('Cache-Control', 'public, max-age=86400');
-    else if (['.css','.js'].includes(ext)) res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   }
 }));
 
