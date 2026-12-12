@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '20261002-logo3';
+const VERSION = '20261002-fastlogo5';
 const STATIC_CACHE = 'african-gogo-static-' + VERSION;
 const PHOTO_CACHE = 'african-gogo-photos-' + VERSION;
 const PHOTOS = [
@@ -22,7 +22,11 @@ const STATIC = [
   '/assets/js/boot.js?v=' + VERSION,
   '/assets/js/main.js?v=' + VERSION,
   '/assets/img/ag-mark.svg?v=' + VERSION,
-  '/assets/img/african-gogo-logo-new.png?v=' + VERSION
+  '/assets/img/african-gogo-logo-header.webp?v=' + VERSION,
+  '/favicon.ico?v=' + VERSION,
+  '/assets/icons/favicon-32.png?v=' + VERSION,
+  '/assets/icons/favicon-192.png?v=' + VERSION,
+  '/assets/icons/apple-touch-icon.png?v=' + VERSION
 ];
 
 self.addEventListener('install', (event) => {

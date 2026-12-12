@@ -608,3 +608,79 @@ html.media-loading body::after{
     max-height:62px!important;
   }
 }
+
+/* FAST HEADER + NO CLIP 20261002-fastlogo5 */
+.site-header,
+.hover-nav-page .site-header {
+  overflow: visible !important;
+}
+.site-header .nav-shell,
+.hover-nav-page .site-header .nav-shell {
+  min-height: 102px !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+.site-header .brand,
+.hover-nav-page .site-header .brand {
+  width: 305px !important;
+  min-width: 305px !important;
+  max-width: 305px !important;
+  height: 88px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  overflow: visible !important;
+}
+.site-header .brand-logo,
+.hover-nav-page .site-header .brand-logo,
+.site-header .brand img,
+.hover-nav-page .site-header .brand img {
+  width: 292px !important;
+  height: auto !important;
+  max-width: 292px !important;
+  max-height: 86px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+@media(max-width:1024px) {
+  .site-header .brand,
+  .hover-nav-page .site-header .brand {
+    width: 250px !important;
+    min-width: 250px !important;
+    max-width: 250px !important;
+    height: 78px !important;
+  }
+  .site-header .brand-logo,
+  .hover-nav-page .site-header .brand-logo,
+  .site-header .brand img,
+  .hover-nav-page .site-header .brand img {
+    width: 240px !important;
+    max-width: 240px !important;
+    max-height: 76px !important;
+  }
+}
+@media(max-width:640px) {
+  .site-header .nav-shell,
+  .hover-nav-page .site-header .nav-shell {
+    min-height: 84px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+  .site-header .brand,
+  .hover-nav-page .site-header .brand {
+    width: 174px !important;
+    min-width: 174px !important;
+    max-width: 174px !important;
+    height: 66px !important;
+  }
+  .site-header .brand-logo,
+  .hover-nav-page .site-header .brand-logo,
+  .site-header .brand img,
+  .hover-nav-page .site-header .brand img {
+    width: 166px !important;
+    max-width: 166px !important;
+    max-height: 62px !important;
+  }
+}
