@@ -4,3 +4,18 @@ stderr.log
 *.log
 tmp/
 .DS_Store
+
+# Local dependencies, deployment configuration and data
+dist/
+.env.*
+!.env.example
+*-secrets.php
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+data/
+private/
+uploads/
+backups/
