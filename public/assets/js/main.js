@@ -78,17 +78,33 @@ setTimeout(() => {
   if (document.documentElement.classList.contains('media-loading')) finishLoader();
 }, 2500);
 
+
+// Remove obsolete prototype concept labels if an older HTML fragment survives an overwrite.
+(function removeObsoletePrototypeLabel(){
+  const pattern=/Luxury-style redesign concept\s*[·\-:]?\s*African GoGo/i;
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+    if(pattern.test(node.nodeValue||'')){
+      const parent=node.parentElement;
+      node.nodeValue=(node.nodeValue||'').replace(pattern,'').trim();
+      if(parent && !parent.textContent.trim() && !['BODY','MAIN'].includes(parent.tagName)) parent.remove();
+    }
+  });
+})();
+
 const menuBtn = document.querySelector('.menu-btn');
 const nav = document.querySelector('.main-nav');
 const header = document.querySelector('.site-header');
-const immersivePage = document.body.classList.contains('immersive-page');
+const hoverNavPage = document.body.classList.contains('hover-nav-page');
 let lastScrollY = window.scrollY;
 let revealTimer;
 function showHeader(){ if(!header)return; header.classList.remove('nav-hidden');header.classList.add('nav-visible'); }
 function hideHeader(){ if(!header||nav?.classList.contains('open'))return; header.classList.add('nav-hidden');header.classList.remove('nav-visible'); }
-function scheduleHide(delay=900){ clearTimeout(revealTimer); revealTimer=setTimeout(()=>{ if(immersivePage && window.innerWidth>860) hideHeader(); else if(window.scrollY>70) hideHeader(); },delay); }
+function scheduleHide(delay=900){ clearTimeout(revealTimer); revealTimer=setTimeout(()=>{ if(hoverNavPage && window.innerWidth>860) hideHeader(); else if(window.scrollY>70) hideHeader(); },delay); }
 if(menuBtn&&nav){menuBtn.addEventListener('click',()=>{showHeader();clearTimeout(revealTimer);nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',nav.classList.contains('open'));});document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));}
-if(immersivePage && window.innerWidth>860){
+if(hoverNavPage && window.innerWidth>860){
   hideHeader();
   document.addEventListener('mousemove',e=>{
     if(e.clientY<=28){showHeader();clearTimeout(revealTimer);}

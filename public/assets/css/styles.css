@@ -107,3 +107,35 @@ html.media-loading,html.media-loading body{min-height:100%;background:var(--fore
   .immersive-copy h1{margin-bottom:18px}
   .hero-actions{gap:8px}
 }
+
+
+/* FIX5 unified dark green hover navigation on every page */
+.hover-nav-page{padding-top:0!important}
+.hover-nav-page .site-header{
+  background:rgba(22,35,27,.985)!important;
+  border-bottom:1px solid rgba(255,255,255,.10)!important;
+  box-shadow:0 12px 34px rgba(10,18,13,.18)!important;
+  backdrop-filter:blur(18px);
+}
+.hover-nav-page .brand-copy strong{color:#fff!important}
+.hover-nav-page .brand-copy span{color:#d7cfbf!important}
+.hover-nav-page .main-nav a{color:#f4efe5!important}
+.hover-nav-page .main-nav a:hover{background:rgba(255,255,255,.10)!important;color:#fff!important}
+.hover-nav-page .main-nav a.active{background:#eee7d9!important;color:#203226!important}
+.hover-nav-page .nav-cta{background:#eee7d9!important;color:#203226!important;border:1px solid rgba(255,255,255,.12)!important}
+.hover-nav-page .nav-cta:hover{background:#fff!important;color:#203226!important}
+.hover-nav-page .menu-btn{background:#eee7d9!important;border-color:rgba(255,255,255,.18)!important}
+.hover-nav-page .menu-btn span,.hover-nav-page .menu-btn:before,.hover-nav-page .menu-btn:after{background:#203226!important}
+
+@media(min-width:861px){
+  .hover-nav-page .site-header{transform:translateY(-105%);transition:transform .28s ease,box-shadow .25s ease}
+  .hover-nav-page .site-header.nav-visible{transform:translateY(0)!important}
+  .hover-nav-page .site-header.nav-hidden{transform:translateY(-105%)!important}
+}
+@media(max-width:860px){
+  .hover-nav-page{padding-top:78px!important}
+  .hover-nav-page .site-header{transform:none!important}
+  .hover-nav-page .main-nav{background:#16231b!important;border-color:rgba(255,255,255,.12)!important}
+  .hover-nav-page .main-nav a{color:#f4efe5!important}
+  .hover-nav-page .main-nav a.active{background:#eee7d9!important;color:#203226!important}
+}
