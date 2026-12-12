@@ -1,5 +1,5 @@
 'use strict';
-const BUILD_VERSION = '20261029-layout6';
+const BUILD_VERSION = '20261118-noname1';
 const MEDIA = [
   '/assets/img/client-photos/01-home-hero.jpg?v=' + BUILD_VERSION,
   '/assets/img/client-photos/02-home-wildlife.jpg?v=' + BUILD_VERSION,
@@ -176,7 +176,7 @@ if (form) {
       if (!response.ok) throw new Error(result.error || 'Unable to send your enquiry');
       form.reset(); resetStartedAt();
       status.className = 'form-status success';
-      status.textContent = 'Thank you. Your enquiry has been sent to Paola.';
+      status.textContent = 'Thank you. Your enquiry has been sent to African GoGo.';
     } catch (err) {
       status.className = 'form-status error';
       status.textContent = err.message || 'Unable to send your enquiry. Please try again.';

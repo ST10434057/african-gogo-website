@@ -11,7 +11,7 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const PORT = Number(process.env.PORT || 3000);
 const APP_BASE_URL = process.env.APP_BASE_URL || 'https://africangogo.com';
 const SITE_ENV = String(process.env.SITE_ENV || 'production').toLowerCase();
-const BUILD_VERSION = '20261029-layout6';
+const BUILD_VERSION = '20261118-noname1';
 
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
@@ -143,12 +143,12 @@ app.post('/api/enquiry', enquiryLimiter, async (req, res) => {
     if (name.length < 2) return res.status(400).json({ error: 'Please enter your name.' });
     if (!validEmail(email)) return res.status(400).json({ error: 'Please enter a valid email address.' });
     if (message.length < 5) return res.status(400).json({ error: 'Please tell us a little about your trip.' });
-    if (!transporter) return res.status(503).json({ error: 'Email service is temporarily unavailable. Please contact Paola directly.' });
+    if (!transporter) return res.status(503).json({ error: 'Email service is temporarily unavailable. Please contact African GoGo directly.' });
 
     const smtpUser = cleanLine(process.env.SMTP_USER, 255);
     const from = cleanLine(process.env.SMTP_FROM, 300) || `African GoGo via TimeShift Digital <${smtpUser}>`;
     const configuredTo = cleanLine(process.env.ENQUIRY_TO, 160);
-    const to = validEmail(configuredTo) ? configuredTo : 'paola@africangogo.com';
+    const to = validEmail(configuredTo) ? configuredTo : 'info@africangogo.com';
     const configuredBcc = cleanLine(process.env.MEDIATOR_BCC, 160);
     const bcc = validEmail(configuredBcc) ? configuredBcc : undefined;
     const subject = `African GoGo website enquiry from ${name}`;
@@ -171,7 +171,7 @@ app.post('/api/enquiry', enquiryLimiter, async (req, res) => {
     res.json({ ok: true });
   } catch (error) {
     console.error('African GoGo enquiry send failed', error && error.code ? error.code : 'MAIL_ERROR');
-    res.status(500).json({ error: 'We could not send your enquiry. Please try again or email Paola directly.' });
+    res.status(500).json({ error: 'We could not send your enquiry. Please try again or email African GoGo directly.' });
   }
 });
 
